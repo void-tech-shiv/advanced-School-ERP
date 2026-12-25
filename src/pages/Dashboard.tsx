@@ -17,14 +17,15 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
   const collected = db.feeInvoices.reduce((a, f) => a + Number(f.paid), 0)
   const due = db.feeInvoices.reduce((a, f) => a + Number(f.due), 0)
   const todayStr = new Date().toISOString().slice(0, 10)
-  const todays = db.attendance.filter(a => a.date === todayStr)
+  const latestDate = db.attendance.reduce((m, a) => (String(a.date) > m ? String(a.date) : m), '')
+  const todays = db.attendance.filter(a => a.date === (db.attendance.some(a => a.date === todayStr) ? todayStr : latestDate))
   const presentPct = todays.length
     ? Math.round((todays.filter(a => a.status === 'Present' || a.status === 'Late').length / todays.length) * 100)
-    : 94
+    : 0
 
   const byDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label, i) => {
     const rows = db.attendance.filter(a => new Date(a.date as string).getDay() === i + 1)
-    const pct = rows.length ? Math.round((rows.filter(a => a.status !== 'Absent').length / rows.length) * 100) : 88 + i * 2
+    const pct = rows.length ? Math.round((rows.filter(a => a.status !== 'Absent').length / rows.length) * 100) : 0
     return { label, value: pct }
   })
 

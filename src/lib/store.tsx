@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { defaultSettings, demoUsers, seedDB } from '../data/seed'
 import type { CollectionName, DB, Row, SchoolSettings, User } from './types'
+import { dbDelete, dbLoadAll, dbReplaceAll, dbSave } from './db'
 
-const DB_KEY = 'educore-erp-db-v1'
+const DB_KEY = 'educore-erp-db-v2' // v2: minimal mock set, DB-first
 const USER_KEY = 'educore-erp-user-v1'
 const SETTINGS_KEY = 'educore-erp-settings-v1'
 
@@ -37,6 +38,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => { localStorage.setItem(DB_KEY, JSON.stringify(db)) }, [db])
+
+  // Database is the source of truth: load all collections from Neon on
+  // startup. If the DB is connected but empty, seed the minimal mock set.
+  useEffect(() => {
+    localStorage.removeItem('educore-erp-db-v1') // drop the old large demo dataset
+    let cancelled = false
+    ;(async () => {
+      const remote = await dbLoadAll()
+      if (cancelled || !remote) return // offline / no DB: keep minimal local mock
+      const total = Object.values(remote).reduce((a, rows) => a + (rows?.length ?? 0), 0)
+      if (total === 0) {
+        if (await dbReplaceAll(seedDB)) { if (!cancelled) setDb(seedDB) }
+        return
+      }
+      if (!cancelled) setDb({ ...seedDB, ...remote })
+    })()
+    return () => { cancelled = true }
+  }, [])
   useEffect(() => { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)) }, [settings])
 
   const showToast = useCallback((msg: string) => {
@@ -57,19 +76,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addRow = useCallback((c: CollectionName, row: Omit<Row, 'id'>, idPrefix: string) => {
     const created = { ...row, id: `${idPrefix}-${Date.now().toString(36).toUpperCase()}` } as Row
     setDb(prev => ({ ...prev, [c]: [created, ...prev[c]] }))
+    void dbSave(c, [created])
     return created
   }, [])
 
   const updateRow = useCallback((c: CollectionName, id: string, patch: Partial<Row>) => {
-    setDb(prev => ({ ...prev, [c]: prev[c].map(r => (r.id === id ? { ...r, ...patch } : r)) }))
+    setDb(prev => {
+      const next = prev[c].map(r => (r.id === id ? { ...r, ...patch } : r))
+      const changed = next.find(r => r.id === id)
+      if (changed) void dbSave(c, [changed])
+      return { ...prev, [c]: next }
+    })
   }, [])
 
   const deleteRow = useCallback((c: CollectionName, id: string) => {
     setDb(prev => ({ ...prev, [c]: prev[c].filter(r => r.id !== id) }))
+    void dbDelete(c, id)
   }, [])
 
   const saveSettings = useCallback((s: SchoolSettings) => setSettings(s), [])
-  const resetDemo = useCallback(() => { setDb(seedDB); setSettings(defaultSettings) }, [])
+  const resetDemo = useCallback(() => { setDb(seedDB); setSettings(defaultSettings); void dbReplaceAll(seedDB) }, [])
 
   const value = useMemo<Store>(() => ({
     db, user, settings, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast,

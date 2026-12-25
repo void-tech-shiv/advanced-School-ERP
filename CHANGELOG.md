@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.2.0 — Minimal mock data in Neon DB
+- Removed the large demo dataset. Only 4–5 mock records per collection
+  (`src/data/mock.json`), enough for every role login/dashboard and
+  role-scoping to be demonstrable.
+- App is DB-first: loads all collections from Neon via `/api/records`,
+  mutations (add/edit/delete) persist to the DB; localStorage is only a
+  cache/offline fallback (old v1 cache is dropped).
+- `POST /api/records {action:'replace-all'}` clears + re-seeds the DB;
+  `npm run seed:db` does the same from the CLI. Settings reset re-seeds minimal set.
+
 ## v1.1.0 — Role-based access (strict)
 - Central permission matrix (`src/lib/permissions.ts`, Fedena/OpenEduCat-style):
   admin=all 23 modules; teacher=16 (academics, own classes);

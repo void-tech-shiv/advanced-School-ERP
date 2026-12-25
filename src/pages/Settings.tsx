@@ -68,15 +68,14 @@ export default function SettingsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Database: {db}</h3><p className="mt-2 text-sm text-slate-500">Connect Neon Postgres in Vercel (Storage → Create Database → Neon), then POST /api/init once. Until then demo data stays in this browser.</p><h3 className="mt-4 flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Data</h3>
+          <h3 className="flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Database: {db}</h3><p className="mt-2 text-sm text-slate-500">Records load from Neon Postgres via /api/records (minimal mock set: 4–5 records per module).</p><h3 className="mt-4 flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Data</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            Demo data is stored in your browser (localStorage) so the app runs instantly with no backend.
-            For production, connect the store in <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">src/lib/store.tsx</code> to
-            a real API + database (see README).
+            Only a minimal mock set (4–5 records per module) is kept, saved in the
+            Neon database. Resetting clears the database and re-seeds that minimal set.
           </p>
           {isAdmin && (
-            <button className={`${btnGhost} mt-4`} onClick={() => { resetDemo(); showToast('Demo data reset to seed') }}>
-              <RotateCcw size={16} /> Reset demo data
+            <button className={`${btnGhost} mt-4`} onClick={() => { resetDemo(); showToast('Database cleared & minimal mock data re-seeded') }}>
+              <RotateCcw size={16} /> Reset to minimal mock data
             </button>
           )}
         </section>

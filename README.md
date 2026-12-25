@@ -1,7 +1,8 @@
 # EduCore — Advanced School ERP
 
 A complete, advanced School ERP web app built with **React 19 + TypeScript + Vite + Tailwind CSS 4**.
-It runs immediately with rich demo/seed data — no backend required for the demo.
+Data lives in Neon Postgres (via `/api/records`) with only a minimal mock set —
+4–5 records per module (`src/data/mock.json`). Re-seed/clear with `npm run seed:db`.
 
 > **Payment note:** the fees/payment module is fully built (invoices, collect-payment
 > checkout UI, receipts, payment history), but **no real online payment gateway is
@@ -49,7 +50,8 @@ admin/accountant only; students/parents cannot edit records).
 - **System:** School settings, integration status, demo-data reset.
 
 Every module supports **search, add, edit, delete and CSV export** (write access is
-role-based). Data persists in `localStorage`, so edits survive reloads.
+role-based). Records load from and persist to Neon Postgres; localStorage is only
+an offline cache of the same minimal mock set.
 
 ## Screenshots (what you'll see)
 
@@ -68,7 +70,7 @@ src/
   lib/modules.ts        # declarative config for all 20 CRUD modules
   lib/store.tsx         # app state + localStorage persistence + auth
   lib/payment.ts        # PaymentGateway interface + MOCK gateway (TODO: real)
-  data/seed.ts          # demo users + realistic seed data for every module
+  data/seed.ts          # demo users + minimal mock set (data/mock.json, 4–5/module)
   components/ui.tsx     # badges, modals, stat cards, SVG charts
   components/CrudPage.tsx # generic searchable CRUD table + form engine
   pages/                # Dashboard, Login, Fees, ReportCards, Settings

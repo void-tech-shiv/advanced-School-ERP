@@ -1,0 +1,1045 @@
+{
+  "students": [
+    {
+      "id": "STU-001",
+      "name": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "rollNo": 1,
+      "gender": "Male",
+      "dob": "2012-05-14",
+      "guardian": "Meena Patel",
+      "phone": "+91 9810000001",
+      "email": "aarav@student.educore.school",
+      "address": "Green Valley, New Delhi",
+      "bloodGroup": "O+",
+      "admissionDate": "2024-04-05",
+      "status": "Active"
+    },
+    {
+      "id": "STU-002",
+      "name": "Diya Sharma",
+      "className": "Grade 8 – A",
+      "rollNo": 2,
+      "gender": "Female",
+      "dob": "2012-05-14",
+      "guardian": "Ritu Sharma",
+      "phone": "+91 9810000001",
+      "email": "diya@student.educore.school",
+      "address": "Green Valley, New Delhi",
+      "bloodGroup": "O+",
+      "admissionDate": "2024-04-05",
+      "status": "Active"
+    },
+    {
+      "id": "STU-003",
+      "name": "Kabir Singh",
+      "className": "Grade 8 – A",
+      "rollNo": 3,
+      "gender": "Male",
+      "dob": "2012-05-14",
+      "guardian": "Harpreet Singh",
+      "phone": "+91 9810000001",
+      "email": "kabir@student.educore.school",
+      "address": "Green Valley, New Delhi",
+      "bloodGroup": "O+",
+      "admissionDate": "2024-04-05",
+      "status": "Active"
+    },
+    {
+      "id": "STU-004",
+      "name": "Anaya Gupta",
+      "className": "Grade 9 – A",
+      "rollNo": 1,
+      "gender": "Female",
+      "dob": "2012-05-14",
+      "guardian": "Seema Gupta",
+      "phone": "+91 9810000001",
+      "email": "anaya@student.educore.school",
+      "address": "Green Valley, New Delhi",
+      "bloodGroup": "O+",
+      "admissionDate": "2024-04-05",
+      "status": "Active"
+    },
+    {
+      "id": "STU-005",
+      "name": "Vihaan Reddy",
+      "className": "Grade 10 – A",
+      "rollNo": 1,
+      "gender": "Male",
+      "dob": "2012-05-14",
+      "guardian": "Kavita Reddy",
+      "phone": "+91 9810000001",
+      "email": "vihaan@student.educore.school",
+      "address": "Green Valley, New Delhi",
+      "bloodGroup": "O+",
+      "admissionDate": "2024-04-05",
+      "status": "Active"
+    }
+  ],
+  "teachers": [
+    {
+      "id": "TCH-001",
+      "name": "Rahul Verma",
+      "subject": "Mathematics",
+      "qualification": "M.Sc, B.Ed",
+      "experience": 8,
+      "phone": "+91 9710000001",
+      "email": "rahul@educore.school",
+      "department": "Middle School",
+      "joiningDate": "2018-06-15",
+      "salary": 65000,
+      "status": "Active"
+    },
+    {
+      "id": "TCH-002",
+      "name": "Priya Nair",
+      "subject": "English",
+      "qualification": "M.Sc, B.Ed",
+      "experience": 8,
+      "phone": "+91 9710000001",
+      "email": "priya@educore.school",
+      "department": "Middle School",
+      "joiningDate": "2018-06-15",
+      "salary": 60000,
+      "status": "Active"
+    },
+    {
+      "id": "TCH-003",
+      "name": "Amit Kumar",
+      "subject": "Science",
+      "qualification": "M.Sc, B.Ed",
+      "experience": 8,
+      "phone": "+91 9710000001",
+      "email": "amit@educore.school",
+      "department": "Middle School",
+      "joiningDate": "2018-06-15",
+      "salary": 62000,
+      "status": "Active"
+    },
+    {
+      "id": "TCH-004",
+      "name": "Sneha Joshi",
+      "subject": "Hindi",
+      "qualification": "M.Sc, B.Ed",
+      "experience": 8,
+      "phone": "+91 9710000001",
+      "email": "sneha@educore.school",
+      "department": "Middle School",
+      "joiningDate": "2018-06-15",
+      "salary": 55000,
+      "status": "Active"
+    },
+    {
+      "id": "TCH-005",
+      "name": "Arjun Mehta",
+      "subject": "Computer Science",
+      "qualification": "M.Sc, B.Ed",
+      "experience": 8,
+      "phone": "+91 9710000001",
+      "email": "arjun@educore.school",
+      "department": "Middle School",
+      "joiningDate": "2018-06-15",
+      "salary": 70000,
+      "status": "Active"
+    }
+  ],
+  "classes": [
+    {
+      "id": "CLS-001",
+      "name": "Grade 8 – A",
+      "grade": "Grade 8",
+      "section": "A",
+      "classTeacher": "Rahul Verma",
+      "room": "Block B · Room 201",
+      "capacity": 40,
+      "strength": 3
+    },
+    {
+      "id": "CLS-002",
+      "name": "Grade 8 – B",
+      "grade": "Grade 8",
+      "section": "A",
+      "classTeacher": "Priya Nair",
+      "room": "Block B · Room 202",
+      "capacity": 40,
+      "strength": 30
+    },
+    {
+      "id": "CLS-003",
+      "name": "Grade 9 – A",
+      "grade": "Grade 9",
+      "section": "A",
+      "classTeacher": "Amit Kumar",
+      "room": "Block B · Room 203",
+      "capacity": 40,
+      "strength": 1
+    },
+    {
+      "id": "CLS-004",
+      "name": "Grade 10 – A",
+      "grade": "Grade 10",
+      "section": "A",
+      "classTeacher": "Sneha Joshi",
+      "room": "Block B · Room 204",
+      "capacity": 40,
+      "strength": 1
+    },
+    {
+      "id": "CLS-005",
+      "name": "Grade 7 – A",
+      "grade": "Grade 7",
+      "section": "A",
+      "classTeacher": "Arjun Mehta",
+      "room": "Block B · Room 205",
+      "capacity": 40,
+      "strength": 28
+    }
+  ],
+  "subjects": [
+    {
+      "id": "SUB-001",
+      "name": "Mathematics",
+      "code": "MAT101",
+      "department": "Core",
+      "periodsPerWeek": 5,
+      "maxMarks": 100,
+      "type": "Core"
+    },
+    {
+      "id": "SUB-002",
+      "name": "English",
+      "code": "ENG102",
+      "department": "Core",
+      "periodsPerWeek": 5,
+      "maxMarks": 100,
+      "type": "Core"
+    },
+    {
+      "id": "SUB-003",
+      "name": "Science",
+      "code": "SCI103",
+      "department": "Core",
+      "periodsPerWeek": 5,
+      "maxMarks": 100,
+      "type": "Core"
+    },
+    {
+      "id": "SUB-004",
+      "name": "Hindi",
+      "code": "HIN104",
+      "department": "Core",
+      "periodsPerWeek": 5,
+      "maxMarks": 100,
+      "type": "Core"
+    },
+    {
+      "id": "SUB-005",
+      "name": "Computer Science",
+      "code": "COM105",
+      "department": "Core",
+      "periodsPerWeek": 5,
+      "maxMarks": 100,
+      "type": "Core"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "ATT-001",
+      "date": "2026-12-26",
+      "student": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "status": "Present",
+      "markedBy": "Rahul Verma"
+    },
+    {
+      "id": "ATT-002",
+      "date": "2026-12-26",
+      "student": "Diya Sharma",
+      "className": "Grade 8 – A",
+      "status": "Present",
+      "markedBy": "Rahul Verma"
+    },
+    {
+      "id": "ATT-003",
+      "date": "2026-12-26",
+      "student": "Kabir Singh",
+      "className": "Grade 8 – A",
+      "status": "Late",
+      "markedBy": "Rahul Verma"
+    },
+    {
+      "id": "ATT-004",
+      "date": "2026-12-26",
+      "student": "Anaya Gupta",
+      "className": "Grade 9 – A",
+      "status": "Present",
+      "markedBy": "Rahul Verma"
+    },
+    {
+      "id": "ATT-005",
+      "date": "2026-12-26",
+      "student": "Vihaan Reddy",
+      "className": "Grade 10 – A",
+      "status": "Present",
+      "markedBy": "Rahul Verma"
+    }
+  ],
+  "timetable": [
+    {
+      "id": "TT-001",
+      "className": "Grade 8 – A",
+      "day": "Monday",
+      "period": "08:00–08:45",
+      "subject": "Mathematics",
+      "teacher": "Rahul Verma",
+      "room": "Block B · Room 201"
+    },
+    {
+      "id": "TT-002",
+      "className": "Grade 8 – A",
+      "day": "Tuesday",
+      "period": "08:00–08:45",
+      "subject": "English",
+      "teacher": "Priya Nair",
+      "room": "Block B · Room 201"
+    },
+    {
+      "id": "TT-003",
+      "className": "Grade 8 – A",
+      "day": "Wednesday",
+      "period": "09:45–10:30",
+      "subject": "Science",
+      "teacher": "Amit Kumar",
+      "room": "Block B · Room 201"
+    },
+    {
+      "id": "TT-004",
+      "className": "Grade 8 – A",
+      "day": "Thursday",
+      "period": "10:30–11:15",
+      "subject": "Hindi",
+      "teacher": "Sneha Joshi",
+      "room": "Block B · Room 201"
+    },
+    {
+      "id": "TT-005",
+      "className": "Grade 8 – A",
+      "day": "Friday",
+      "period": "11:30–12:15",
+      "subject": "Computer Science",
+      "teacher": "Arjun Mehta",
+      "room": "Block B · Room 201"
+    }
+  ],
+  "exams": [
+    {
+      "id": "EXM-001",
+      "name": "Unit Test 1",
+      "term": "Term 2",
+      "className": "All Classes",
+      "startDate": "2026-07-20",
+      "endDate": "2026-07-20",
+      "maxMarks": 100,
+      "status": "Completed"
+    },
+    {
+      "id": "EXM-002",
+      "name": "Mid-Term Examination",
+      "term": "Term 2",
+      "className": "All Classes",
+      "startDate": "2026-09-14",
+      "endDate": "2026-09-14",
+      "maxMarks": 100,
+      "status": "Completed"
+    },
+    {
+      "id": "EXM-003",
+      "name": "Unit Test 2",
+      "term": "Term 2",
+      "className": "All Classes",
+      "startDate": "2026-11-16",
+      "endDate": "2026-11-16",
+      "maxMarks": 100,
+      "status": "Completed"
+    },
+    {
+      "id": "EXM-004",
+      "name": "Pre-Board Examination",
+      "term": "Term 2",
+      "className": "All Classes",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-11",
+      "maxMarks": 100,
+      "status": "Scheduled"
+    },
+    {
+      "id": "EXM-005",
+      "name": "Annual Examination",
+      "term": "Term 2",
+      "className": "All Classes",
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-08",
+      "maxMarks": 100,
+      "status": "Scheduled"
+    }
+  ],
+  "results": [
+    {
+      "id": "RES-001",
+      "student": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "exam": "Mid-Term Examination",
+      "subject": "Mathematics",
+      "marks": 92,
+      "maxMarks": 100,
+      "grade": "A+",
+      "remarks": "Excellent"
+    },
+    {
+      "id": "RES-002",
+      "student": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "exam": "Mid-Term Examination",
+      "subject": "English",
+      "marks": 85,
+      "maxMarks": 100,
+      "grade": "A",
+      "remarks": "Good"
+    },
+    {
+      "id": "RES-003",
+      "student": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "exam": "Mid-Term Examination",
+      "subject": "Science",
+      "marks": 88,
+      "maxMarks": 100,
+      "grade": "A",
+      "remarks": "Good"
+    },
+    {
+      "id": "RES-004",
+      "student": "Diya Sharma",
+      "className": "Grade 8 – A",
+      "exam": "Mid-Term Examination",
+      "subject": "Mathematics",
+      "marks": 95,
+      "maxMarks": 100,
+      "grade": "A+",
+      "remarks": "Excellent"
+    },
+    {
+      "id": "RES-005",
+      "student": "Kabir Singh",
+      "className": "Grade 8 – A",
+      "exam": "Mid-Term Examination",
+      "subject": "Mathematics",
+      "marks": 74,
+      "maxMarks": 100,
+      "grade": "B",
+      "remarks": "Good"
+    }
+  ],
+  "feeInvoices": [
+    {
+      "id": "INV-001",
+      "student": "Aarav Patel",
+      "className": "Grade 8 – A",
+      "term": "Term 2 · 2026–27",
+      "total": 25000,
+      "paid": 12500,
+      "due": 12500,
+      "dueDate": "2027-01-15",
+      "status": "Partially Paid"
+    },
+    {
+      "id": "INV-002",
+      "student": "Diya Sharma",
+      "className": "Grade 8 – A",
+      "term": "Term 2 · 2026–27",
+      "total": 25000,
+      "paid": 25000,
+      "due": 0,
+      "dueDate": "2027-01-15",
+      "status": "Paid"
+    },
+    {
+      "id": "INV-003",
+      "student": "Kabir Singh",
+      "className": "Grade 8 – A",
+      "term": "Term 2 · 2026–27",
+      "total": 25000,
+      "paid": 25000,
+      "due": 0,
+      "dueDate": "2027-01-15",
+      "status": "Paid"
+    },
+    {
+      "id": "INV-004",
+      "student": "Anaya Gupta",
+      "className": "Grade 9 – A",
+      "term": "Term 2 · 2026–27",
+      "total": 25000,
+      "paid": 0,
+      "due": 25000,
+      "dueDate": "2027-01-15",
+      "status": "Unpaid"
+    },
+    {
+      "id": "INV-005",
+      "student": "Vihaan Reddy",
+      "className": "Grade 10 – A",
+      "term": "Term 2 · 2026–27",
+      "total": 25000,
+      "paid": 25000,
+      "due": 0,
+      "dueDate": "2027-01-15",
+      "status": "Paid"
+    }
+  ],
+  "payments": [
+    {
+      "id": "PAY-001",
+      "invoice": "INV-001",
+      "student": "Aarav Patel",
+      "amount": 12500,
+      "method": "UPI",
+      "date": "2026-12-20",
+      "transactionId": "TXN88410001",
+      "status": "Success",
+      "gateway": "Mock Gateway (demo)"
+    },
+    {
+      "id": "PAY-002",
+      "invoice": "INV-002",
+      "student": "Diya Sharma",
+      "amount": 25000,
+      "method": "UPI",
+      "date": "2026-12-20",
+      "transactionId": "TXN88410002",
+      "status": "Success",
+      "gateway": "Mock Gateway (demo)"
+    },
+    {
+      "id": "PAY-003",
+      "invoice": "INV-003",
+      "student": "Kabir Singh",
+      "amount": 25000,
+      "method": "UPI",
+      "date": "2026-12-20",
+      "transactionId": "TXN88410003",
+      "status": "Success",
+      "gateway": "Mock Gateway (demo)"
+    },
+    {
+      "id": "PAY-005",
+      "invoice": "INV-005",
+      "student": "Vihaan Reddy",
+      "amount": 25000,
+      "method": "UPI",
+      "date": "2026-12-20",
+      "transactionId": "TXN88410005",
+      "status": "Success",
+      "gateway": "Mock Gateway (demo)"
+    }
+  ],
+  "books": [
+    {
+      "id": "BOK-001",
+      "title": "Wings of Fire",
+      "author": "A. P. J. Abdul Kalam",
+      "isbn": "978-93-10000-1",
+      "category": "Reference",
+      "copies": 5,
+      "available": 4,
+      "shelf": "A-1"
+    },
+    {
+      "id": "BOK-002",
+      "title": "Mathematics Class 10",
+      "author": "R. D. Sharma",
+      "isbn": "978-93-10001-1",
+      "category": "Reference",
+      "copies": 5,
+      "available": 4,
+      "shelf": "A-2"
+    },
+    {
+      "id": "BOK-003",
+      "title": "Physics Concepts Vol. 1",
+      "author": "H. C. Verma",
+      "isbn": "978-93-10002-1",
+      "category": "Reference",
+      "copies": 5,
+      "available": 4,
+      "shelf": "A-3"
+    },
+    {
+      "id": "BOK-004",
+      "title": "Panchatantra Tales",
+      "author": "Vishnu Sharma",
+      "isbn": "978-93-10003-1",
+      "category": "Reference",
+      "copies": 5,
+      "available": 4,
+      "shelf": "A-4"
+    },
+    {
+      "id": "BOK-005",
+      "title": "Computer Science with Python",
+      "author": "Sumita Arora",
+      "isbn": "978-93-10004-1",
+      "category": "Reference",
+      "copies": 5,
+      "available": 4,
+      "shelf": "A-5"
+    }
+  ],
+  "bookIssues": [
+    {
+      "id": "ISS-001",
+      "book": "Wings of Fire",
+      "student": "Aarav Patel",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-03",
+      "returnDate": "—",
+      "status": "Issued",
+      "fine": 0
+    },
+    {
+      "id": "ISS-002",
+      "book": "Mathematics Class 10",
+      "student": "Diya Sharma",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-03",
+      "returnDate": "—",
+      "status": "Issued",
+      "fine": 0
+    },
+    {
+      "id": "ISS-003",
+      "book": "Physics Concepts Vol. 1",
+      "student": "Kabir Singh",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-03",
+      "returnDate": "—",
+      "status": "Issued",
+      "fine": 0
+    },
+    {
+      "id": "ISS-004",
+      "book": "Panchatantra Tales",
+      "student": "Anaya Gupta",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-03",
+      "returnDate": "—",
+      "status": "Issued",
+      "fine": 0
+    },
+    {
+      "id": "ISS-005",
+      "book": "Computer Science with Python",
+      "student": "Vihaan Reddy",
+      "issueDate": "2026-12-20",
+      "dueDate": "2027-01-03",
+      "returnDate": "—",
+      "status": "Issued",
+      "fine": 0
+    }
+  ],
+  "transport": [
+    {
+      "id": "BUS-001",
+      "route": "Route 1 · Green Valley",
+      "vehicle": "DL-1P-4200",
+      "driver": "Ramesh Kumar",
+      "phone": "+91 9630000001",
+      "stops": 6,
+      "students": 25,
+      "capacity": 45,
+      "status": "Active"
+    },
+    {
+      "id": "BUS-002",
+      "route": "Route 2 · Sector 12",
+      "vehicle": "DL-1P-4201",
+      "driver": "Ramesh Kumar",
+      "phone": "+91 9630000001",
+      "stops": 6,
+      "students": 25,
+      "capacity": 45,
+      "status": "Active"
+    },
+    {
+      "id": "BUS-003",
+      "route": "Route 3 · Lake Town",
+      "vehicle": "DL-1P-4202",
+      "driver": "Ramesh Kumar",
+      "phone": "+91 9630000001",
+      "stops": 6,
+      "students": 25,
+      "capacity": 45,
+      "status": "Active"
+    },
+    {
+      "id": "BUS-004",
+      "route": "Route 4 · Old City",
+      "vehicle": "DL-1P-4203",
+      "driver": "Ramesh Kumar",
+      "phone": "+91 9630000001",
+      "stops": 6,
+      "students": 25,
+      "capacity": 45,
+      "status": "Active"
+    }
+  ],
+  "hostel": [
+    {
+      "id": "HST-001",
+      "student": "Diya Sharma",
+      "block": "Boys Hostel · Block B",
+      "room": "101",
+      "bed": "Bed 1",
+      "warden": "Manoj Tiwari",
+      "messPlan": "Veg",
+      "feeStatus": "Paid"
+    },
+    {
+      "id": "HST-002",
+      "student": "Kabir Singh",
+      "block": "Boys Hostel · Block B",
+      "room": "102",
+      "bed": "Bed 1",
+      "warden": "Manoj Tiwari",
+      "messPlan": "Veg",
+      "feeStatus": "Paid"
+    },
+    {
+      "id": "HST-003",
+      "student": "Anaya Gupta",
+      "block": "Boys Hostel · Block B",
+      "room": "103",
+      "bed": "Bed 1",
+      "warden": "Manoj Tiwari",
+      "messPlan": "Veg",
+      "feeStatus": "Paid"
+    },
+    {
+      "id": "HST-004",
+      "student": "Vihaan Reddy",
+      "block": "Boys Hostel · Block B",
+      "room": "104",
+      "bed": "Bed 1",
+      "warden": "Manoj Tiwari",
+      "messPlan": "Veg",
+      "feeStatus": "Paid"
+    }
+  ],
+  "notices": [
+    {
+      "id": "NOT-001",
+      "title": "Winter Break & Reopening",
+      "audience": "All",
+      "date": "2026-12-24",
+      "priority": "Medium",
+      "body": "School closed 28 Dec–4 Jan; classes resume 5 January."
+    },
+    {
+      "id": "NOT-002",
+      "title": "Annual Day Auditions",
+      "audience": "All",
+      "date": "2026-12-24",
+      "priority": "Medium",
+      "body": "Auditions begin next week in the auditorium."
+    },
+    {
+      "id": "NOT-003",
+      "title": "Term 2 Fee Reminder",
+      "audience": "All",
+      "date": "2026-12-24",
+      "priority": "Medium",
+      "body": "Term 2 fees are due by 15 January."
+    },
+    {
+      "id": "NOT-004",
+      "title": "New Library Books",
+      "audience": "All",
+      "date": "2026-12-24",
+      "priority": "Medium",
+      "body": "New titles added to the library."
+    },
+    {
+      "id": "NOT-005",
+      "title": "Staff Training",
+      "audience": "All",
+      "date": "2026-12-24",
+      "priority": "Medium",
+      "body": "Digital classroom workshop on Saturday."
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-001",
+      "title": "Annual Sports Day",
+      "date": "2027-01-24",
+      "venue": "Main Ground",
+      "type": "School",
+      "organizer": "Administration"
+    },
+    {
+      "id": "EVT-002",
+      "title": "Science Exhibition",
+      "date": "2027-02-07",
+      "venue": "Science Block",
+      "type": "School",
+      "organizer": "Administration"
+    },
+    {
+      "id": "EVT-003",
+      "title": "Annual Day Celebration",
+      "date": "2027-02-21",
+      "venue": "Auditorium",
+      "type": "School",
+      "organizer": "Administration"
+    },
+    {
+      "id": "EVT-004",
+      "title": "Parent–Teacher Meeting",
+      "date": "2027-01-17",
+      "venue": "Classrooms",
+      "type": "School",
+      "organizer": "Administration"
+    },
+    {
+      "id": "EVT-005",
+      "title": "Republic Day Celebration",
+      "date": "2027-01-26",
+      "venue": "Assembly Ground",
+      "type": "School",
+      "organizer": "Administration"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ASG-001",
+      "title": "Chapter exercises · Mathematics",
+      "subject": "Mathematics",
+      "className": "Grade 8 – A",
+      "teacher": "Rahul Verma",
+      "assignedDate": "2026-12-22",
+      "dueDate": "2027-01-06",
+      "submissions": 2,
+      "totalStudents": 3,
+      "status": "Open"
+    },
+    {
+      "id": "ASG-002",
+      "title": "Chapter exercises · English",
+      "subject": "English",
+      "className": "Grade 8 – A",
+      "teacher": "Priya Nair",
+      "assignedDate": "2026-12-22",
+      "dueDate": "2027-01-06",
+      "submissions": 2,
+      "totalStudents": 3,
+      "status": "Open"
+    },
+    {
+      "id": "ASG-003",
+      "title": "Chapter exercises · Science",
+      "subject": "Science",
+      "className": "Grade 8 – A",
+      "teacher": "Amit Kumar",
+      "assignedDate": "2026-12-22",
+      "dueDate": "2027-01-06",
+      "submissions": 2,
+      "totalStudents": 3,
+      "status": "Open"
+    },
+    {
+      "id": "ASG-004",
+      "title": "Chapter exercises · Hindi",
+      "subject": "Hindi",
+      "className": "Grade 8 – A",
+      "teacher": "Sneha Joshi",
+      "assignedDate": "2026-12-22",
+      "dueDate": "2027-01-06",
+      "submissions": 2,
+      "totalStudents": 3,
+      "status": "Open"
+    },
+    {
+      "id": "ASG-005",
+      "title": "Chapter exercises · Computer Science",
+      "subject": "Computer Science",
+      "className": "Grade 8 – A",
+      "teacher": "Arjun Mehta",
+      "assignedDate": "2026-12-22",
+      "dueDate": "2027-01-06",
+      "submissions": 2,
+      "totalStudents": 3,
+      "status": "Open"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "LEV-001",
+      "applicant": "Rahul Verma",
+      "type": "Casual Leave",
+      "to": "2027-01-09",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Pending",
+      "from": "2027-01-08"
+    },
+    {
+      "id": "LEV-002",
+      "applicant": "Priya Nair",
+      "type": "Casual Leave",
+      "to": "2027-01-09",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Approved",
+      "from": "2027-01-08"
+    },
+    {
+      "id": "LEV-003",
+      "applicant": "Aarav Patel",
+      "type": "Casual Leave",
+      "to": "2027-01-09",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Pending",
+      "from": "2027-01-08"
+    },
+    {
+      "id": "LEV-004",
+      "applicant": "Kiran Das",
+      "type": "Casual Leave",
+      "to": "2027-01-09",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Approved",
+      "from": "2027-01-08"
+    },
+    {
+      "id": "LEV-005",
+      "applicant": "Amit Kumar",
+      "type": "Casual Leave",
+      "to": "2027-01-09",
+      "days": 2,
+      "reason": "Family function",
+      "status": "Rejected",
+      "from": "2027-01-08"
+    }
+  ],
+  "payroll": [
+    {
+      "id": "SAL-001",
+      "employee": "Rahul Verma",
+      "role": "Teacher",
+      "month": "December 2026",
+      "basic": 65000,
+      "allowances": 22750,
+      "deductions": 7800,
+      "net": 79950,
+      "status": "Paid"
+    },
+    {
+      "id": "SAL-002",
+      "employee": "Priya Nair",
+      "role": "Teacher",
+      "month": "December 2026",
+      "basic": 60000,
+      "allowances": 21000,
+      "deductions": 7200,
+      "net": 73800,
+      "status": "Paid"
+    },
+    {
+      "id": "SAL-003",
+      "employee": "Amit Kumar",
+      "role": "Teacher",
+      "month": "December 2026",
+      "basic": 62000,
+      "allowances": 21700,
+      "deductions": 7440,
+      "net": 76260,
+      "status": "Paid"
+    },
+    {
+      "id": "SAL-004",
+      "employee": "Sneha Joshi",
+      "role": "Teacher",
+      "month": "December 2026",
+      "basic": 55000,
+      "allowances": 19250,
+      "deductions": 6600,
+      "net": 67650,
+      "status": "Paid"
+    },
+    {
+      "id": "SAL-005",
+      "employee": "Arjun Mehta",
+      "role": "Teacher",
+      "month": "December 2026",
+      "basic": 70000,
+      "allowances": 24500,
+      "deductions": 8400,
+      "net": 86100,
+      "status": "Paid"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "INV-ITM-001",
+      "item": "Projector (Smart Board)",
+      "category": "Electronics",
+      "quantity": 5,
+      "working": 5,
+      "condition": "Good",
+      "location": "Main Building",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "INV-ITM-002",
+      "item": "Desktop Computers",
+      "category": "Electronics",
+      "quantity": 20,
+      "working": 20,
+      "condition": "Good",
+      "location": "Main Building",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "INV-ITM-003",
+      "item": "Science Lab Kits",
+      "category": "Laboratory",
+      "quantity": 10,
+      "working": 10,
+      "condition": "Good",
+      "location": "Main Building",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "INV-ITM-004",
+      "item": "Sports Equipment Set",
+      "category": "Sports",
+      "quantity": 5,
+      "working": 5,
+      "condition": "Good",
+      "location": "Main Building",
+      "lastChecked": "2026-12-10"
+    },
+    {
+      "id": "INV-ITM-005",
+      "item": "CCTV Cameras",
+      "category": "Security",
+      "quantity": 12,
+      "working": 12,
+      "condition": "Good",
+      "location": "Main Building",
+      "lastChecked": "2026-12-10"
+    }
+  ]
+}
