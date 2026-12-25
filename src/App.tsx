@@ -137,7 +137,7 @@ function Shell() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold text-white">{user.name}</p>
-            <p className="truncate text-xs capitalize text-slate-400">{user.role} · {user.email}</p>
+            <p className="truncate text-xs text-slate-400"><span className="capitalize">{user.role}</span> · {user.email}</p>
           </div>
           <button onClick={logout} aria-label="Sign out" className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-400">
             <LogOut size={18} />

@@ -56,14 +56,14 @@ export default function SettingsPage() {
             </div>
             <div>
               <h3 className="flex items-center gap-2 text-xl font-extrabold text-slate-900"><UserCircle2 size={20} className="text-indigo-500" />{user.name}</h3>
-              <p className="text-sm capitalize text-slate-500">{user.role} · {user.email}</p>
+              <p className="text-sm text-slate-500"><span className="capitalize">{user.role}</span> · {user.email}</p>
             </div>
           </div>
           <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {rows.map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-slate-50 p-4">
                 <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">{k}</dt>
-                <dd className="mt-1 font-semibold capitalize text-slate-800">{v}</dd>
+                <dd className="mt-1 font-semibold text-slate-800">{v}</dd>
               </div>
             ))}
           </dl>

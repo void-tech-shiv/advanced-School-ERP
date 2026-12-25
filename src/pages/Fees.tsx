@@ -23,7 +23,7 @@ export default function FeesPage() {
     <>
       <CrudPage
         moduleKey="fees"
-        def={modules.fees}
+        def={{ ...modules.fees, description: (user?.role === 'admin' || user?.role === 'accountant') ? modules.fees.description : 'Your fee invoices — what is paid and what is due. Fees are collected at the school office.' }}
         headerExtra={
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[

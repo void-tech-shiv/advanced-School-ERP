@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1 — Full browser E2E test pass (139+12 checks) + 2 cosmetic fixes
+- Ran real headless-Chromium tests: every role login, every module page,
+  leak checks, CRUD + DB persistence, mock fee collect, validation, CSV,
+  search, API whitelist/health, mobile layout, logout.
+- Fixed: student/parent Fees page no longer says 'Use Collect' (they cannot
+  collect); email addresses no longer shown Capitalized in sidebar/profile.
+
 ## v1.3.0 — Student/parent clean read-only views + full self-audit fixes
 - Student: attendance summary view, weekly timetable grid (days × periods),
   own report card (no student dropdown), assignment cards, library availability
