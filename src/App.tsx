@@ -20,7 +20,7 @@ import SettingsPage from './pages/Settings'
  *  v0.1 core · v0.2 academics · v0.3 finance & facilities · v1.0 everything
  */
 const ENABLED_MODULES: string[] = [
-  'students', 'teachers', 'classes', 'subjects', 'attendance', 'timetable', 'exams', 'results', 'assignments', 'fees', 'payments', 'library', 'bookIssues', 'transport',
+  'students', 'teachers', 'classes', 'subjects', 'attendance', 'timetable', 'exams', 'results', 'assignments', 'fees', 'payments', 'library', 'bookIssues', 'transport', 'hostel', 'notices', 'events', 'leaves', 'payroll', 'inventory',
 ]
 
 interface NavItem { key: string; label: string; icon: LucideIcon; section: string }
