@@ -96,3 +96,11 @@ v0.1 core → v0.2 academics → v0.3 finance & facilities → v1.0 complete ERP
 ## License
 
 MIT — free to use for your school or as a portfolio project.
+
+## Database (Neon Postgres)
+The app ships with serverless API routes (`api/health.ts`, `api/init.ts`, `api/records.ts`)
+using `@neondatabase/serverless`, reading `DATABASE_URL`. Schema: `db/schema.sql`
+(generic JSONB `erp_records` table). Without `DATABASE_URL` the app falls back to
+localStorage demo data. To connect: Vercel dashboard → project → Storage →
+Create Database → Neon → connect to project (sets `DATABASE_URL`), redeploy,
+then `POST /api/init` once to create the schema.

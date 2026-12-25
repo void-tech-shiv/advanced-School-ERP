@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Database, RotateCcw, Save, ShieldAlert } from 'lucide-react'
 import { btnGhost, btnPrimary, inputCls, labelCls } from '../components/ui'
 import { useStore } from '../lib/store'
 import type { SchoolSettings } from '../lib/types'
+import { dbStatus } from '../lib/db'
 
 const FIELDS: { key: keyof SchoolSettings; label: string }[] = [
   { key: 'schoolName', label: 'School name' },
@@ -19,6 +20,8 @@ export default function SettingsPage() {
   const { settings, saveSettings, resetDemo, showToast, user } = useStore()
   const [form, setForm] = useState<SchoolSettings>(settings)
   const isAdmin = user?.role === 'admin'
+  const [db, setDb] = useState('Checking…')
+  useEffect(() => { dbStatus().then(setDb) }, [])
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -65,7 +68,7 @@ export default function SettingsPage() {
         </section>
 
         <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Data</h3>
+          <h3 className="flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Database: {db}</h3><p className="mt-2 text-sm text-slate-500">Connect Neon Postgres in Vercel (Storage → Create Database → Neon), then POST /api/init once. Until then demo data stays in this browser.</p><h3 className="mt-4 flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Data</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-500">
             Demo data is stored in your browser (localStorage) so the app runs instantly with no backend.
             For production, connect the store in <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">src/lib/store.tsx</code> to
