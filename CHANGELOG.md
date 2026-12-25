@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.0 — Amazon Aurora PostgreSQL + NO mock data
+- Database switched from Neon to Amazon Aurora PostgreSQL (Vercel Storage,
+  ST_* env vars, IAM auth via Vercel OIDC, pg driver). Neon is only a
+  fallback if Aurora vars are absent.
+- Removed ALL mock/seed data: app no longer auto-seeds an empty database,
+  local cache starts empty, reset clears to empty. Empty DB = empty app.
+- Includes v1.3.1 E2E fixes (fees description, email capitalization).
+
 ## v1.3.1 — Full browser E2E test pass (139+12 checks) + 2 cosmetic fixes
 - Ran real headless-Chromium tests: every role login, every module page,
   leak checks, CRUD + DB persistence, mock fee collect, validation, CSV,

@@ -7,9 +7,9 @@ export async function dbStatus(): Promise<string> {
   try {
     const r = await fetch('/api/health')
     const j = await r.json()
-    return j.database === 'connected' ? 'Neon Postgres connected' : 'Local mock data (database not connected yet)'
+    return j.database === 'connected' ? 'Database connected' : 'Database not connected yet'
   } catch {
-    return 'Local mock data (database not connected yet)'
+    return 'Database not connected yet'
   }
 }
 

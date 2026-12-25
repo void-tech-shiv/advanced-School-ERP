@@ -169,7 +169,7 @@ function Shell() {
         </header>
         <main className="mx-auto max-w-[1400px] p-4 sm:p-6">{content}</main>
         <footer className="px-6 pb-8 text-center text-xs text-slate-400 print:hidden">
-          EduCore Advanced School ERP · Minimal mock data in Neon database · Online payments: mock gateway (not yet integrated)
+          EduCore Advanced School ERP · Online payments: mock gateway (not yet integrated)
         </footer>
       </div>
       {toast && (

@@ -26,3 +26,8 @@ export const defaultSettings: SchoolSettings = {
  * via `npm run seed:db`); this copy is the offline/first-run fallback.
  */
 export const seedDB = mock as unknown as DB
+
+/** Empty database shape — the app starts with NO mock data. */
+export const emptyDB: DB = Object.fromEntries(
+  Object.keys(mock).map(k => [k, []]),
+) as unknown as DB

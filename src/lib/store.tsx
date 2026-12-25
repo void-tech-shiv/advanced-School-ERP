@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { defaultSettings, demoUsers, seedDB } from '../data/seed'
+import { defaultSettings, demoUsers, emptyDB } from '../data/seed'
 import type { CollectionName, DB, Row, SchoolSettings, User } from './types'
 import { dbDelete, dbLoadAll, dbReplaceAll, dbSave } from './db'
 
-const DB_KEY = 'educore-erp-db-v2' // v2: minimal mock set, DB-first
+const DB_KEY = 'educore-erp-db-v3' // v3: Aurora DB, NO mock data — empty means empty
 const USER_KEY = 'educore-erp-user-v1'
 const SETTINGS_KEY = 'educore-erp-settings-v1'
 
@@ -33,7 +33,7 @@ function load<T>(key: string, fallback: T): T {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [db, setDb] = useState<DB>(() => load(DB_KEY, seedDB))
+  const [db, setDb] = useState<DB>(() => load(DB_KEY, emptyDB))
   const [user, setUser] = useState<User | null>(() => load(USER_KEY, null))
   const [settings, setSettings] = useState<SchoolSettings>(() => load(SETTINGS_KEY, defaultSettings))
   const [toast, setToast] = useState<string | null>(null)
@@ -41,19 +41,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { localStorage.setItem(DB_KEY, JSON.stringify(db)) }, [db])
 
-  // Database is the source of truth: load all collections from Neon on
-  // startup. If the DB is connected but empty, seed the minimal mock set.
+  // Database is the source of truth. NO mock/seed data: an empty
+  // database shows an empty app.
   useEffect(() => {
-    localStorage.removeItem('educore-erp-db-v1') // drop the old large demo dataset
+    localStorage.removeItem('educore-erp-db-v1'); localStorage.removeItem('educore-erp-db-v2') // drop old mock caches
     let cancelled = false
     ;(async () => {
       const remote = await dbLoadAll()
       if (cancelled) return
-      if (!remote) { setDbReady(true); return } // offline / no DB: keep minimal local mock
-      const total = Object.values(remote).reduce((a, rows) => a + (rows?.length ?? 0), 0)
-      if (total === 0) {
-        if (await dbReplaceAll(seedDB)) { if (!cancelled) setDb(seedDB) }
-      } else if (!cancelled) setDb({ ...seedDB, ...remote })
+      if (!remote) { setDbReady(true); return } // offline / no DB: keep local cache (starts empty)
+      if (!cancelled) setDb({ ...emptyDB, ...remote })
       if (!cancelled) setDbReady(true)
     })()
     return () => { cancelled = true }
@@ -97,7 +94,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const saveSettings = useCallback((s: SchoolSettings) => setSettings(s), [])
-  const resetDemo = useCallback(() => { setDb(seedDB); setSettings(defaultSettings); void dbReplaceAll(seedDB) }, [])
+  const resetDemo = useCallback(() => { setDb(emptyDB); setSettings(defaultSettings); void dbReplaceAll(emptyDB) }, [])
 
   const value = useMemo<Store>(() => ({
     db, user, settings, dbReady, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast,
