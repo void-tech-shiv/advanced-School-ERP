@@ -35,14 +35,17 @@ export function scopeRows(user: User | null, collection: string, rows: Row[], db
     if (collection === 'students') return rows.filter(r => r.id === user.linkedId)
     if (['timetable','assignments'].includes(collection))
       return rows.filter(r => r.className === cls)
-    return rows // library catalogue, notices, events, transport routes are school-wide
+    if (collection === 'notices')
+      return rows.filter(r => ['All', user.role === 'student' ? 'Students' : 'Parents'].includes(String(r.audience)))
+    return rows // library catalogue, events, transport routes are school-wide
   }
   if (user.role === 'teacher') {
     const myClasses = (db.classes ?? []).filter(c => c.classTeacher === user.name).map(c => c.name)
     if (['students','attendance','results','timetable','assignments','exams'].includes(collection))
       return rows.filter(r => myClasses.includes(String(r.className)) || r.teacher === user.name)
     if (collection === 'classes') return rows.filter(r => myClasses.includes(String(r.name)))
-    if (collection === 'leaves') return rows.filter(r => r.applicant === user.name || myClasses.length > 0)
+    if (collection === 'leaves') return rows.filter(r => r.applicant === user.name)
+    if (collection === 'notices') return rows.filter(r => ['All','Teachers','Staff'].includes(String(r.audience)))
     return rows
   }
   return rows

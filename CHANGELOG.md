@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.3.0 — Student/parent clean read-only views + full self-audit fixes
+- Student: attendance summary view, weekly timetable grid (days × periods),
+  own report card (no student dropdown), assignment cards, library availability
+  cards, borrowed-books return view with overdue highlight, monthly events
+  calendar, My Profile settings. No Export CSV / collect / admin actions for
+  student or parent; fee Collect is admin/accountant only.
+- Settings: database/payment-integration sections removed for everyone;
+  non-admin sees own profile, admin sees school profile.
+- Audit fixes: dashboard widgets data-scoped (parent no longer sees all
+  payments, student/teacher attendance scoped), notices filtered by audience,
+  teacher sees only own leave requests and cannot self-approve, form validation
+  (marks≤max, paid≤total with auto due/status, payroll net auto, copies/
+  capacity limits, date order, no negatives), report card exam selector +
+  stale-selection fix, print layout margin, modal Escape key, CSV Excel BOM,
+  search across all columns, DB-load race gate, API collection whitelist.
+
 ## v1.2.0 — Minimal mock data in Neon DB
 - Removed the large demo dataset. Only 4–5 mock records per collection
   (`src/data/mock.json`), enough for every role login/dashboard and

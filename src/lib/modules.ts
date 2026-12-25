@@ -167,7 +167,7 @@ export const modules: Record<string, ModuleDef> = {
       sel('type','Leave type',['Casual Leave','Sick Leave','Earned Leave','Student Leave','Maternity Leave']),
       date('from','From'), date('to','To'), num('days','Days'), f('reason','Reason'),
       sel('status','Status',['Pending','Approved','Rejected'])],
-    searchKeys: ['applicant','type','status'], roles: rolesFor('leaves'), writeRoles: ALL,
+    searchKeys: ['applicant','type','status'], roles: rolesFor('leaves'), writeRoles: ['admin','teacher'],
   },
   payroll: {
     collection: 'payroll', title: 'Payroll', singular: 'Salary Record',

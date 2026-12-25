@@ -19,6 +19,7 @@ export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Pro
   const { db, user, addRow, updateRow, deleteRow, showToast } = useStore()
   const rows = scopeRows(user, def.collection, db[def.collection], db as unknown as Record<string, Row[]>)
   const canWrite = !!user && def.writeRoles.includes(user.role)
+  const canExport = !!user && ['admin','teacher','accountant'].includes(user.role)
 
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState<Row | null>(null)
@@ -28,12 +29,12 @@ export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Pro
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return rows
-    return rows.filter(r => def.searchKeys.some(k => String(r[k] ?? '').toLowerCase().includes(q)))
+    return rows.filter(r => [...def.searchKeys, ...def.columns.map(c=>c.key)].some(k => String(r[k] ?? '').toLowerCase().includes(q)))
   }, [rows, query, def.searchKeys])
 
   const exportCsv = () => {
     const cols = def.columns.map(c => c.key)
-    const csv = [cols.join(','), ...filtered.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n')
+    const csv = ['\uFEFF' + cols.join(','), ...filtered.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n')
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
     const a = document.createElement('a')
     a.href = url; a.download = `${moduleKey}.csv`; a.click()
@@ -49,7 +50,7 @@ export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Pro
           <p className="mt-0.5 text-sm text-slate-500">{def.description}</p>
         </div>
         <div className="flex gap-2">
-          <button className={btnGhost} onClick={exportCsv}><Download size={16} /> Export CSV</button>
+          {canExport && <button className={btnGhost} onClick={exportCsv}><Download size={16} /> Export CSV</button>}
           {canWrite && (
             <button className={btnPrimary} onClick={() => setCreating(true)}>
               <Plus size={16} /> Add {def.singular}
@@ -119,6 +120,7 @@ export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Pro
       {(creating || editing) && (
         <RecordForm
           def={def}
+          role={user?.role}
           initial={editing ?? undefined}
           onClose={() => { setCreating(false); setEditing(null) }}
           onSave={values => {
@@ -147,9 +149,10 @@ export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Pro
   )
 }
 
-function RecordForm({ def, initial, onClose, onSave }: {
-  def: ModuleDef; initial?: Row; onClose: () => void; onSave: (v: Omit<Row, 'id'>) => void
+function RecordForm({ def, initial, onClose, onSave, role }: {
+  def: ModuleDef; initial?: Row; onClose: () => void; onSave: (v: Omit<Row, 'id'>) => void; role?: string
 }) {
+  const [error, setError] = useState<string | null>(null)
   const [values, setValues] = useState<Record<string, string>>(() => {
     const v: Record<string, string> = {}
     def.fields.forEach(fd => { v[fd.key] = initial ? String(initial[fd.key] ?? '') : (fd.options?.[0] ?? '') })
@@ -160,8 +163,34 @@ function RecordForm({ def, initial, onClose, onSave }: {
     e.preventDefault()
     const out: Record<string, string | number> = {}
     def.fields.forEach(fd => {
-      out[fd.key] = fd.type === 'number' ? Number(values[fd.key] || 0) : values[fd.key]
+      out[fd.key] = fd.type === 'number' ? Number(values[fd.key] || 0) : values[fd.key].trim()
     })
+    const n = (k: string) => Number(out[k] ?? 0)
+    // Cross-field validation + auto-computed fields (no inconsistent records)
+    if (def.collection === 'feeInvoices') {
+      if (n('paid') > n('total')) return setError('Paid amount cannot be more than total amount.')
+      out.due = n('total') - n('paid')
+      out.status = out.due === 0 ? 'Paid' : n('paid') > 0 ? 'Partially Paid' : 'Unpaid'
+    }
+    if (def.collection === 'payroll') out.net = n('basic') + n('allowances') - n('deductions')
+    if (def.collection === 'results') {
+      if (n('marks') > n('maxMarks')) return setError('Marks obtained cannot be more than max marks.')
+      const pct = n('maxMarks') ? (n('marks') / n('maxMarks')) * 100 : 0
+      out.grade = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : pct >= 50 ? 'D' : 'F'
+    }
+    if (def.collection === 'books' && n('available') > n('copies')) return setError('Available copies cannot exceed total copies.')
+    if (def.collection === 'inventory' && n('working') > n('quantity')) return setError('Working count cannot exceed quantity.')
+    if (def.collection === 'assignments' && n('submissions') > n('totalStudents')) return setError('Submissions cannot exceed total students.')
+    if (def.collection === 'classes' && n('strength') > n('capacity')) return setError('Strength cannot exceed capacity.')
+    if (def.collection === 'transport' && n('students') > n('capacity')) return setError('Students cannot exceed vehicle capacity.')
+    if ((def.collection === 'exams' || def.collection === 'leaves')) {
+      const a = String(out.startDate ?? out.from ?? ''), b = String(out.endDate ?? out.to ?? '')
+      if (a && b && b < a) return setError('End date cannot be before start date.')
+      if (def.collection === 'leaves' && a && b)
+        out.days = Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000) + 1
+    }
+    if (def.collection === 'leaves' && role !== 'admin' && !initial) out.status = 'Pending'
+    setError(null)
     onSave(out)
   }
 
@@ -172,18 +201,19 @@ function RecordForm({ def, initial, onClose, onSave }: {
           <div key={fd.key} className={fd.type === 'textarea' ? 'sm:col-span-2' : ''}>
             <label className={labelCls}>{fd.label}{fd.required && ' *'}</label>
             {fd.type === 'select' ? (
-              <select required={fd.required} value={values[fd.key]} onChange={e => setValues(v => ({ ...v, [fd.key]: e.target.value }))} className={inputCls}>
+              <select required={fd.required} disabled={def.collection === 'leaves' && fd.key === 'status' && role !== 'admin'} value={values[fd.key]} onChange={e => setValues(v => ({ ...v, [fd.key]: e.target.value }))} className={inputCls}>
                 {fd.options?.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
             ) : fd.type === 'textarea' ? (
               <textarea required={fd.required} rows={3} value={values[fd.key]} placeholder={fd.placeholder}
                 onChange={e => setValues(v => ({ ...v, [fd.key]: e.target.value }))} className={inputCls} />
             ) : (
-              <input required={fd.required} type={fd.type ?? 'text'} value={values[fd.key]} placeholder={fd.placeholder}
+              <input required={fd.required} type={fd.type ?? 'text'} min={fd.type === 'number' ? 0 : undefined} value={values[fd.key]} placeholder={fd.placeholder}
                 onChange={e => setValues(v => ({ ...v, [fd.key]: e.target.value }))} className={inputCls} />
             )}
           </div>
         ))}
+        {error && <p className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-600 sm:col-span-2">{error}</p>}
         <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
           <button type="button" className={btnGhost} onClick={onClose}>Cancel</button>
           <button type="submit" className={btnPrimary}>{initial ? 'Save changes' : `Add ${def.singular}`}</button>

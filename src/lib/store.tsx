@@ -18,6 +18,7 @@ interface Store {
   deleteRow: (c: CollectionName, id: string) => void
   saveSettings: (s: SchoolSettings) => void
   resetDemo: () => void
+  dbReady: boolean
   toast: string | null
   showToast: (msg: string) => void
 }
@@ -36,6 +37,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(() => load(USER_KEY, null))
   const [settings, setSettings] = useState<SchoolSettings>(() => load(SETTINGS_KEY, defaultSettings))
   const [toast, setToast] = useState<string | null>(null)
+  const [dbReady, setDbReady] = useState(false)
 
   useEffect(() => { localStorage.setItem(DB_KEY, JSON.stringify(db)) }, [db])
 
@@ -46,13 +48,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     let cancelled = false
     ;(async () => {
       const remote = await dbLoadAll()
-      if (cancelled || !remote) return // offline / no DB: keep minimal local mock
+      if (cancelled) return
+      if (!remote) { setDbReady(true); return } // offline / no DB: keep minimal local mock
       const total = Object.values(remote).reduce((a, rows) => a + (rows?.length ?? 0), 0)
       if (total === 0) {
         if (await dbReplaceAll(seedDB)) { if (!cancelled) setDb(seedDB) }
-        return
-      }
-      if (!cancelled) setDb({ ...seedDB, ...remote })
+      } else if (!cancelled) setDb({ ...seedDB, ...remote })
+      if (!cancelled) setDbReady(true)
     })()
     return () => { cancelled = true }
   }, [])
@@ -98,8 +100,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const resetDemo = useCallback(() => { setDb(seedDB); setSettings(defaultSettings); void dbReplaceAll(seedDB) }, [])
 
   const value = useMemo<Store>(() => ({
-    db, user, settings, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast,
-  }), [db, user, settings, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast])
+    db, user, settings, dbReady, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast,
+  }), [db, user, settings, dbReady, login, logout, addRow, updateRow, deleteRow, saveSettings, resetDemo, toast, showToast])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

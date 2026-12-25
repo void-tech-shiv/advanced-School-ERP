@@ -15,6 +15,7 @@ import FeesPage from './pages/Fees'
 import Login from './pages/Login'
 import ReportCards from './pages/ReportCards'
 import SettingsPage from './pages/Settings'
+import { AssignmentsCards, EventsCalendar, LibraryBooks, MyAttendance, MyBookIssues, WeeklyTimetable } from './pages/PersonalViews'
 
 /**
  * Modules are unlocked version by version (see CHANGELOG.md):
@@ -58,7 +59,7 @@ function canView(key: string, role: Role): boolean {
 }
 
 function Shell() {
-  const { user, logout, settings, toast } = useStore()
+  const { user, logout, settings, toast, dbReady } = useStore()
   const [page, setPage] = useState('dashboard')
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -66,6 +67,7 @@ function Shell() {
   const sections = useMemo(() => [...new Set(nav.map(n => n.section))], [nav])
 
   if (!user) return <Login />
+  if (!dbReady) return <div className="flex min-h-screen items-center justify-center bg-slate-100 text-sm font-semibold text-slate-500">Loading school data…</div>
 
   const go = (p: string) => { if (canView(p, user.role)) setPage(p); setMobileOpen(false) }
 
@@ -81,6 +83,12 @@ function Shell() {
     )
   }
   else if (page === 'dashboard') content = <Dashboard go={go} />
+  else if (page === 'attendance' && (user.role === 'student' || user.role === 'parent')) content = <MyAttendance />
+  else if (page === 'timetable' && user.role === 'student') content = <WeeklyTimetable />
+  else if (page === 'assignments' && user.role === 'student') content = <AssignmentsCards />
+  else if (page === 'library' && user.role === 'student') content = <LibraryBooks />
+  else if (page === 'bookIssues' && user.role === 'student') content = <MyBookIssues />
+  else if (page === 'events') content = <EventsCalendar />
   else if (page === 'fees') content = <FeesPage />
   else if (page === 'reportCards') content = <ReportCards />
   else if (page === 'settings') content = <SettingsPage />
@@ -148,7 +156,7 @@ function Shell() {
           <aside className="absolute inset-y-0 left-0 w-72">{sidebar}</aside>
         </div>
       )}
-      <div className="lg:pl-72">
+      <div className="lg:pl-72 print:pl-0">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-slate-200/70 bg-white/85 px-4 py-3.5 backdrop-blur sm:px-6 print:hidden">
           <button className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open menu">
             <Menu size={20} />
@@ -161,7 +169,7 @@ function Shell() {
         </header>
         <main className="mx-auto max-w-[1400px] p-4 sm:p-6">{content}</main>
         <footer className="px-6 pb-8 text-center text-xs text-slate-400 print:hidden">
-          EduCore Advanced School ERP · Demo data stored locally · Online payments: mock gateway (not yet integrated)
+          EduCore Advanced School ERP · Minimal mock data in Neon database · Online payments: mock gateway (not yet integrated)
         </footer>
       </div>
       {toast && (

@@ -42,7 +42,7 @@ export default function FeesPage() {
           </div>
         }
         rowAction={row =>
-          Number(row.due) > 0 ? (
+          !(user?.role === 'admin' || user?.role === 'accountant') ? (Number(row.due) > 0 ? <span className="text-xs font-bold text-amber-600">Payment due</span> : <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600"><CheckCircle2 size={14} /> Paid</span>) : Number(row.due) > 0 ? (
             <button onClick={() => setCollecting(row)}
               className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500">
               <CreditCard size={14} /> Collect
@@ -112,7 +112,7 @@ function CollectModal({ invoice, onClose, onPaid }: {
           <p className="mt-1 text-sm text-slate-500">{result.message}</p>
           <div className="mt-5 space-y-1.5 rounded-2xl bg-slate-50 p-4 text-left text-sm">
             <p className="flex justify-between"><span className="text-slate-500">Student</span><strong>{invoice.student}</strong></p>
-            <p className="flex justify-between"><span className="text-slate-500">Amount</span><strong>{fmtMoney(Number(amount), settings.currency)}</strong></p>
+            <p className="flex justify-between"><span className="text-slate-500">Amount</span><strong>{fmtMoney(Math.min(Number(amount)||0, Number(invoice.due)), settings.currency)}</strong></p>
             <p className="flex justify-between"><span className="text-slate-500">Method</span><strong>{method}</strong></p>
             <p className="flex justify-between"><span className="text-slate-500">Transaction ID</span><strong className="font-mono text-xs">{result.transactionId}</strong></p>
           </div>

@@ -1,9 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { Database, RotateCcw, Save, ShieldAlert } from 'lucide-react'
-import { btnGhost, btnPrimary, inputCls, labelCls } from '../components/ui'
+import { useState, type FormEvent } from 'react'
+import { Save, UserCircle2 } from 'lucide-react'
+import { btnPrimary, inputCls, labelCls } from '../components/ui'
 import { useStore } from '../lib/store'
 import type { SchoolSettings } from '../lib/types'
-import { dbStatus } from '../lib/db'
 
 const FIELDS: { key: keyof SchoolSettings; label: string }[] = [
   { key: 'schoolName', label: 'School name' },
@@ -17,11 +16,62 @@ const FIELDS: { key: keyof SchoolSettings; label: string }[] = [
 ]
 
 export default function SettingsPage() {
-  const { settings, saveSettings, resetDemo, showToast, user } = useStore()
+  const { db, settings, saveSettings, showToast, user } = useStore()
   const [form, setForm] = useState<SchoolSettings>(settings)
   const isAdmin = user?.role === 'admin'
-  const [db, setDb] = useState('Checking…')
-  useEffect(() => { dbStatus().then(setDb) }, [])
+
+  if (!user) return null
+
+  // Non-admin roles see THEIR OWN profile, not school administration settings.
+  if (!isAdmin) {
+    const student = db.students.find(s => s.id === user.linkedId)
+    const teacher = db.teachers.find(t => t.id === user.linkedId)
+    const rows: [string, string][] = [
+      ['Name', user.name],
+      ['Email', user.email],
+      ['Role', user.role],
+      ...(student ? [
+        ['Student ID', student.id], ['Class', String(student.className)],
+        ['Roll No.', String(student.rollNo)], ['Guardian', String(student.guardian)],
+        ['Guardian phone', String(student.phone)], ['Blood group', String(student.bloodGroup)],
+      ] as [string, string][] : []),
+      ...(teacher ? [
+        ['Teacher ID', teacher.id], ['Subject', String(teacher.subject)],
+        ['Department', String(teacher.department)], ['Qualification', String(teacher.qualification)],
+        ['Phone', String(teacher.phone)],
+      ] as [string, string][] : []),
+      ['School', settings.schoolName],
+      ['Academic year', settings.academicYear],
+    ]
+    return (
+      <div className="space-y-5">
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">My Profile</h2>
+          <p className="mt-0.5 text-sm text-slate-500">Your personal details in {settings.schoolName}.</p>
+        </div>
+        <section className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full text-xl font-extrabold text-white" style={{ background: user.avatarColor }}>
+              {user.name.split(' ').map(w => w[0]).slice(0, 2).join('')}
+            </div>
+            <div>
+              <h3 className="flex items-center gap-2 text-xl font-extrabold text-slate-900"><UserCircle2 size={20} className="text-indigo-500" />{user.name}</h3>
+              <p className="text-sm capitalize text-slate-500">{user.role} · {user.email}</p>
+            </div>
+          </div>
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {rows.map(([k, v]) => (
+              <div key={k} className="rounded-2xl bg-slate-50 p-4">
+                <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">{k}</dt>
+                <dd className="mt-1 font-semibold capitalize text-slate-800">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-sm text-slate-400">To update these details, please contact the school office.</p>
+        </section>
+      </div>
+    )
+  }
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -33,53 +83,21 @@ export default function SettingsPage() {
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Settings</h2>
-        <p className="mt-0.5 text-sm text-slate-500">School profile, data and integration status.</p>
+        <p className="mt-0.5 text-sm text-slate-500">School profile settings (admin only).</p>
       </div>
-
       <form onSubmit={submit} className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
         <h3 className="font-bold text-slate-900">School Profile</h3>
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {FIELDS.map(f => (
             <div key={f.key} className={f.key === 'address' ? 'sm:col-span-2' : ''}>
               <label className={labelCls}>{f.label}</label>
-              <input value={form[f.key]} disabled={!isAdmin}
+              <input value={form[f.key]} required
                 onChange={e => setForm(v => ({ ...v, [f.key]: e.target.value }))} className={inputCls} />
             </div>
           ))}
         </div>
-        {isAdmin
-          ? <button type="submit" className={`${btnPrimary} mt-6`}><Save size={16} /> Save settings</button>
-          : <p className="mt-6 text-sm text-slate-400">Only admins can change school settings.</p>}
+        <button type="submit" className={`${btnPrimary} mt-6`}><Save size={16} /> Save settings</button>
       </form>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-slate-900"><ShieldAlert size={18} className="text-amber-500" /> Payment Integration</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            Online payments currently run on a <strong className="text-slate-700">mock gateway</strong> — the full
-            checkout UI and flow exist, but <strong className="text-slate-700">no real payment gateway
-            (Razorpay / Stripe / PayU) is integrated yet</strong> and no money moves.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            To go live, follow the TODO in <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">src/lib/payment.ts</code>:
-            create orders server-side, verify signatures/webhooks, and keep secret keys on the server only.
-          </p>
-          <span className="mt-4 inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">Status: Mock / Demo</span>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
-          <h3 className="flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Database: {db}</h3><p className="mt-2 text-sm text-slate-500">Records load from Neon Postgres via /api/records (minimal mock set: 4–5 records per module).</p><h3 className="mt-4 flex items-center gap-2 font-bold text-slate-900"><Database size={18} className="text-indigo-500" /> Data</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            Only a minimal mock set (4–5 records per module) is kept, saved in the
-            Neon database. Resetting clears the database and re-seeds that minimal set.
-          </p>
-          {isAdmin && (
-            <button className={`${btnGhost} mt-4`} onClick={() => { resetDemo(); showToast('Database cleared & minimal mock data re-seeded') }}>
-              <RotateCcw size={16} /> Reset to minimal mock data
-            </button>
-          )}
-        </section>
-      </div>
     </div>
   )
 }

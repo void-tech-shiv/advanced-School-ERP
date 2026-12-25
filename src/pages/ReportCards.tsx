@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { GraduationCap, Printer } from 'lucide-react'
 import { Badge, btnPrimary, inputCls, labelCls } from '../components/ui'
 import { useStore } from '../lib/store'
@@ -10,9 +10,14 @@ export default function ReportCards() {
   const scopedResults = scopeRows(user, 'results', db.results, db as unknown as Record<string, Row[]>)
   const studentsWithResults = useMemo(
     () => [...new Set(scopedResults.map(r => String(r.student)))], [scopedResults])
-  const [student, setStudent] = useState(studentsWithResults[0] ?? '')
+  const ownOnly = user?.role === 'student' || user?.role === 'parent'
+  const [student, setStudent] = useState('')
+  const exams = useMemo(() => [...new Set(scopedResults.map(r => String(r.exam)))], [scopedResults])
+  const [exam, setExam] = useState('')
+  useEffect(() => { if (!studentsWithResults.includes(student)) setStudent(studentsWithResults[0] ?? '') }, [studentsWithResults, student])
+  useEffect(() => { if (!exams.includes(exam)) setExam(exams[0] ?? '') }, [exams, exam])
 
-  const rows = scopedResults.filter(r => r.student === student)
+  const rows = scopedResults.filter(r => r.student === student && (!exam || r.exam === exam))
   const total = rows.reduce((a, r) => a + Number(r.marks), 0)
   const max = rows.reduce((a, r) => a + Number(r.maxMarks), 0) || 1
   const pct = Math.round((total / max) * 1000) / 10
@@ -29,12 +34,23 @@ export default function ReportCards() {
         <button className={btnPrimary} onClick={() => window.print()}><Printer size={16} /> Print / Save PDF</button>
       </div>
 
-      <div className="max-w-sm print:hidden">
-        <label className={labelCls}>Select student</label>
-        <select value={student} onChange={e => setStudent(e.target.value)} className={inputCls}>
-          {studentsWithResults.map(s => <option key={s} value={s}>{s}</option>)}
-        </select>
+      <div className="flex flex-wrap gap-4 print:hidden">
+        {!ownOnly && (
+          <div className="w-full max-w-sm">
+            <label className={labelCls}>Select student</label>
+            <select value={student} onChange={e => setStudent(e.target.value)} className={inputCls}>
+              {studentsWithResults.map(s => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </div>
+        )}
+        <div className="w-full max-w-sm">
+          <label className={labelCls}>Exam</label>
+          <select value={exam} onChange={e => setExam(e.target.value)} className={inputCls}>
+            {exams.map(s => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
       </div>
+      {rows.length === 0 && <p className="rounded-2xl bg-white p-8 text-center text-slate-400">No results available yet for this exam.</p>}
 
       <div className="overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm">
         <div className="bg-gradient-to-r from-indigo-700 to-violet-600 p-6 text-white sm:p-8">
@@ -48,7 +64,7 @@ export default function ReportCards() {
             </div>
             <div className="text-right">
               <p className="text-xs font-bold uppercase tracking-widest text-indigo-200">Report Card</p>
-              <p className="font-bold">Mid-Term · {settings.academicYear}</p>
+              <p className="font-bold">{exam || 'Report Card'} · {settings.academicYear}</p>
             </div>
           </div>
         </div>

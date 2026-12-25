@@ -1,7 +1,8 @@
 import { BookOpen, CalendarDays, GraduationCap, IndianRupee, Megaphone, UserCheck, Users, Wallet } from 'lucide-react'
 import { Badge, BarChart, Donut, StatCard } from '../components/ui'
 import { fmtMoney, useStore } from '../lib/store'
-import { canAccess } from '../lib/permissions'
+import { canAccess, scopeRows } from '../lib/permissions'
+import type { Row } from '../lib/types'
 
 export default function Dashboard({ go }: { go: (page: string) => void }) {
   const { db, user, settings } = useStore()
@@ -13,18 +14,23 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
   const showEvents = canAccess('events', role)
   const showNotices = canAccess('notices', role)
   const showPayments = canAccess('payments', role)
-  const activeStudents = db.students.filter(s => s.status === 'Active').length
+  const scoped = (c: string) => scopeRows(user, c, (db as unknown as Record<string, Row[]>)[c], db as unknown as Record<string, Row[]>)
+  const myStudents = scoped('students')
+  const myAttendance = scoped('attendance')
+  const myNotices = scoped('notices')
+  const myPayments = scoped('payments')
+  const activeStudents = myStudents.filter(s => s.status === 'Active').length
   const collected = db.feeInvoices.reduce((a, f) => a + Number(f.paid), 0)
   const due = db.feeInvoices.reduce((a, f) => a + Number(f.due), 0)
   const todayStr = new Date().toISOString().slice(0, 10)
-  const latestDate = db.attendance.reduce((m, a) => (String(a.date) > m ? String(a.date) : m), '')
-  const todays = db.attendance.filter(a => a.date === (db.attendance.some(a => a.date === todayStr) ? todayStr : latestDate))
+  const latestDate = myAttendance.reduce((m, a) => (String(a.date) > m ? String(a.date) : m), '')
+  const todays = myAttendance.filter(a => a.date === (myAttendance.some(a => a.date === todayStr) ? todayStr : latestDate))
   const presentPct = todays.length
     ? Math.round((todays.filter(a => a.status === 'Present' || a.status === 'Late').length / todays.length) * 100)
     : 0
 
   const byDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label, i) => {
-    const rows = db.attendance.filter(a => new Date(a.date as string).getDay() === i + 1)
+    const rows = myAttendance.filter(a => new Date(a.date as string).getDay() === i + 1)
     const pct = rows.length ? Math.round((rows.filter(a => a.status !== 'Absent').length / rows.length) * 100) : 0
     return { label, value: pct }
   })
@@ -45,7 +51,7 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {showPeople && <StatCard label="Active Students" value={String(activeStudents)} sub={`${db.classes.length} classes · ${db.students.length} total records`}
+        {showPeople && <StatCard label="Active Students" value={String(activeStudents)} sub={role === 'teacher' ? 'in your class' : `${db.classes.length} classes · ${db.students.length} total records`}
           icon={<GraduationCap size={22} />} gradient="from-indigo-500 to-violet-500" />}
         {showTeachers && <StatCard label="Teachers & Staff" value={String(db.teachers.length)} sub={`${db.subjects.length} subjects offered`}
           icon={<Users size={22} />} gradient="from-cyan-500 to-sky-500" />}
@@ -89,7 +95,7 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
         {showNotices && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-bold text-slate-900"><Megaphone size={18} className="text-indigo-500" /> Latest Notices</h3>
           <ul className="mt-4 space-y-4">
-            {db.notices.slice(0, 3).map(n => (
+            {myNotices.slice(0, 3).map(n => (
               <li key={n.id} className="border-l-4 border-indigo-200 pl-4">
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-slate-800">{n.title}</p>
@@ -104,7 +110,7 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
         {showPayments && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-bold text-slate-900"><IndianRupee size={18} className="text-indigo-500" /> Recent Payments</h3>
           <ul className="mt-4 space-y-3">
-            {db.payments.slice(0, 5).map(p => (
+            {myPayments.slice(0, 5).map(p => (
               <li key={p.id} className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-slate-800">{p.student}</p>

@@ -14,6 +14,7 @@ export default async function handler(req: any, res: any) {
   try {
     if (req.method === 'GET') {
       const collection = String(req.query.collection || '')
+      if (collection && !COLLECTIONS.includes(collection)) return res.status(400).json({ error: 'unknown collection' })
       if (collection) {
         const rows = await sql`SELECT data FROM erp_records WHERE collection = ${collection} ORDER BY id`
         return res.status(200).json({ records: rows.map((r: any) => r.data) })
@@ -31,7 +32,7 @@ export default async function handler(req: any, res: any) {
         await sql`DELETE FROM erp_records`
         const counts: Record<string, number> = {}
         for (const [collection, records] of Object.entries(data)) {
-          if (!Array.isArray(records)) continue
+          if (!COLLECTIONS.includes(collection) || !Array.isArray(records) || records.length > 500) continue
           counts[collection] = 0
           for (const rec of records as any[]) {
             if (!rec?.id) continue
@@ -42,7 +43,7 @@ export default async function handler(req: any, res: any) {
         return res.status(200).json({ ok: true, counts })
       }
       const { collection, records } = body
-      if (!collection || !Array.isArray(records)) return res.status(400).json({ error: 'collection and records[] required' })
+      if (!COLLECTIONS.includes(collection) || !Array.isArray(records) || records.length > 500) return res.status(400).json({ error: 'valid collection and records[] (max 500) required' })
       for (const rec of records) {
         if (!rec?.id) continue
         await sql`INSERT INTO erp_records (collection, id, data) VALUES (${collection}, ${String(rec.id)}, ${JSON.stringify(rec)}::jsonb)
@@ -52,7 +53,7 @@ export default async function handler(req: any, res: any) {
     }
     if (req.method === 'DELETE') {
       const { collection, id } = req.body || {}
-      if (!collection || !id) return res.status(400).json({ error: 'collection and id required' })
+      if (!COLLECTIONS.includes(collection) || !id) return res.status(400).json({ error: 'valid collection and id required' })
       await sql`DELETE FROM erp_records WHERE collection = ${collection} AND id = ${String(id)}`
       return res.status(200).json({ ok: true })
     }
