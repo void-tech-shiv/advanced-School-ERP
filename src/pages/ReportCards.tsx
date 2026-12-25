@@ -2,14 +2,17 @@ import { useMemo, useState } from 'react'
 import { GraduationCap, Printer } from 'lucide-react'
 import { Badge, btnPrimary, inputCls, labelCls } from '../components/ui'
 import { useStore } from '../lib/store'
+import { scopeRows } from '../lib/permissions'
+import type { Row } from '../lib/types'
 
 export default function ReportCards() {
-  const { db, settings } = useStore()
+  const { db, user, settings } = useStore()
+  const scopedResults = scopeRows(user, 'results', db.results, db as unknown as Record<string, Row[]>)
   const studentsWithResults = useMemo(
-    () => [...new Set(db.results.map(r => String(r.student)))], [db.results])
+    () => [...new Set(scopedResults.map(r => String(r.student)))], [scopedResults])
   const [student, setStudent] = useState(studentsWithResults[0] ?? '')
 
-  const rows = db.results.filter(r => r.student === student)
+  const rows = scopedResults.filter(r => r.student === student)
   const total = rows.reduce((a, r) => a + Number(r.marks), 0)
   const max = rows.reduce((a, r) => a + Number(r.maxMarks), 0) || 1
   const pct = Math.round((total / max) * 1000) / 10

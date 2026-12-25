@@ -1,4 +1,4 @@
-import { getSql } from './_db'
+import { getSql } from './_db.js'
 
 export default async function handler(_req: any, res: any) {
   const sql = getSql()

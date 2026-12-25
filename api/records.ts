@@ -1,4 +1,4 @@
-import { getSql } from './_db'
+import { getSql } from './_db.js'
 
 // GET  /api/records?collection=students        -> list records
 // POST /api/records {collection, records:[..]} -> upsert records (each needs id)

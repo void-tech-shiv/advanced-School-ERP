@@ -1,4 +1,5 @@
 import type { ModuleDef, Role } from './types'
+import { rolesFor } from './permissions'
 
 const ALL: Role[] = ['admin', 'teacher', 'student', 'parent', 'accountant']
 const STAFF: Role[] = ['admin', 'teacher', 'accountant']
@@ -19,7 +20,7 @@ export const modules: Record<string, ModuleDef> = {
       f('phone','Guardian phone',{type:'tel'}), f('email','Email',{type:'email'}), f('address','Address'),
       sel('bloodGroup','Blood group',['A+','A-','B+','B-','O+','O-','AB+','AB-']), date('admissionDate','Admission date'),
       sel('status','Status',['Active','Alumni','Suspended','Transferred'])],
-    searchKeys: ['name','className','guardian','id'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['name','className','guardian','id'], roles: rolesFor('students'), writeRoles: ['admin','teacher'],
   },
   teachers: {
     collection: 'teachers', title: 'Teachers & Staff', singular: 'Teacher',
@@ -29,7 +30,7 @@ export const modules: Record<string, ModuleDef> = {
       num('experience','Experience (years)'), f('phone','Phone',{type:'tel'}), f('email','Email',{type:'email'}),
       sel('department','Department',['Primary','Middle School','Senior School','Co-curricular','Administration']),
       date('joiningDate','Joining date'), num('salary','Monthly salary (₹)'), sel('status','Status',['Active','On Leave','Resigned'])],
-    searchKeys: ['name','subject','department'], roles: ALL, writeRoles: ADMIN,
+    searchKeys: ['name','subject','department'], roles: rolesFor('teachers'), writeRoles: ADMIN,
   },
   classes: {
     collection: 'classes', title: 'Classes & Sections', singular: 'Class',
@@ -37,7 +38,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('name','Class'), f('classTeacher','Class Teacher'), f('room','Room'), f('strength','Strength'), f('capacity','Capacity')],
     fields: [f('name','Class name (e.g. Grade 8 – A)',{required:true}), f('grade','Grade'), f('section','Section'),
       f('classTeacher','Class teacher'), f('room','Room'), num('capacity','Capacity'), num('strength','Current strength')],
-    searchKeys: ['name','classTeacher'], roles: ALL, writeRoles: ADMIN,
+    searchKeys: ['name','classTeacher'], roles: rolesFor('classes'), writeRoles: ADMIN,
   },
   subjects: {
     collection: 'subjects', title: 'Subjects', singular: 'Subject',
@@ -45,7 +46,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('name','Subject'), f('code','Code'), f('department','Department'), f('periodsPerWeek','Periods / week'), f('maxMarks','Max marks'), { key:'type', label:'Type', badge:true }],
     fields: [f('name','Subject name',{required:true}), f('code','Subject code'), sel('department','Department',['Core','Languages','Sciences','Co-curricular']),
       num('periodsPerWeek','Periods per week'), num('maxMarks','Max marks'), sel('type','Type',['Core','Elective'])],
-    searchKeys: ['name','code'], roles: ALL, writeRoles: ADMIN,
+    searchKeys: ['name','code'], roles: rolesFor('subjects'), writeRoles: ADMIN,
   },
   attendance: {
     collection: 'attendance', title: 'Attendance', singular: 'Attendance Record',
@@ -53,7 +54,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('date','Date'), f('student','Student'), f('className','Class'), { key:'status', label:'Status', badge:true }, f('markedBy','Marked By')],
     fields: [date('date','Date'), f('student','Student name',{required:true}), f('className','Class'),
       sel('status','Status',['Present','Absent','Late','Half Day']), f('markedBy','Marked by')],
-    searchKeys: ['student','className','date','status'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['student','className','date','status'], roles: rolesFor('attendance'), writeRoles: ['admin','teacher'],
   },
   timetable: {
     collection: 'timetable', title: 'Timetable', singular: 'Period',
@@ -61,7 +62,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('className','Class'), f('day','Day'), f('period','Period'), f('subject','Subject'), f('teacher','Teacher'), f('room','Room')],
     fields: [f('className','Class',{required:true}), sel('day','Day',['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']),
       f('period','Period (e.g. 08:00–08:45)'), f('subject','Subject'), f('teacher','Teacher'), f('room','Room')],
-    searchKeys: ['className','day','subject','teacher'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['className','day','subject','teacher'], roles: rolesFor('timetable'), writeRoles: ['admin','teacher'],
   },
   exams: {
     collection: 'exams', title: 'Exams', singular: 'Exam',
@@ -70,7 +71,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('name','Exam name',{required:true}), sel('term','Term',['Term 1','Term 2','Term 3']), f('className','Classes'),
       date('startDate','Start date'), date('endDate','End date'), num('maxMarks','Max marks'),
       sel('status','Status',['Scheduled','Ongoing','Completed','Cancelled'])],
-    searchKeys: ['name','term'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['name','term'], roles: rolesFor('exams'), writeRoles: ['admin','teacher'],
   },
   results: {
     collection: 'results', title: 'Results & Report Cards', singular: 'Result',
@@ -78,7 +79,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('student','Student'), f('className','Class'), f('exam','Exam'), f('subject','Subject'), f('marks','Marks'), f('maxMarks','Out of'), { key:'grade', label:'Grade', badge:true }, f('remarks','Remarks')],
     fields: [f('student','Student name',{required:true}), f('className','Class'), f('exam','Exam'), f('subject','Subject'),
       num('marks','Marks obtained'), num('maxMarks','Max marks'), sel('grade','Grade',['A+','A','B','C','D','E','F']), f('remarks','Remarks')],
-    searchKeys: ['student','subject','exam','className'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['student','subject','exam','className'], roles: rolesFor('results'), writeRoles: ['admin','teacher'],
   },
   fees: {
     collection: 'feeInvoices', title: 'Fees & Invoices', singular: 'Fee Invoice',
@@ -87,7 +88,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('student','Student name',{required:true}), f('className','Class'), f('term','Term'),
       num('total','Total amount (₹)'), num('paid','Paid (₹)'), num('due','Due (₹)'), date('dueDate','Due date'),
       sel('status','Status',['Paid','Partially Paid','Unpaid','Overdue'])],
-    searchKeys: ['student','id','className','status'], roles: ['admin','accountant','parent','student'], writeRoles: ['admin','accountant'],
+    searchKeys: ['student','id','className','status'], roles: rolesFor('fees'), writeRoles: ['admin','accountant'],
   },
   payments: {
     collection: 'payments', title: 'Payments', singular: 'Payment',
@@ -96,7 +97,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('invoice','Invoice ID'), f('student','Student name',{required:true}), num('amount','Amount (₹)'),
       sel('method','Method',['UPI','Card','Net Banking','Cash','Cheque']), date('date','Date'),
       f('transactionId','Transaction ID'), sel('status','Status',['Success','Pending','Failed','Refunded']), f('gateway','Gateway')],
-    searchKeys: ['student','invoice','transactionId'], roles: ['admin','accountant','parent'], writeRoles: ['admin','accountant'],
+    searchKeys: ['student','invoice','transactionId'], roles: rolesFor('payments'), writeRoles: ['admin','accountant'],
   },
   library: {
     collection: 'books', title: 'Library — Books', singular: 'Book',
@@ -105,7 +106,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('title','Title',{required:true}), f('author','Author'), f('isbn','ISBN'),
       sel('category','Category',['Fiction','Science','Mathematics','Reference','Biography','Languages','History']),
       num('copies','Total copies'), num('available','Available'), f('shelf','Shelf')],
-    searchKeys: ['title','author','category'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['title','author','category'], roles: rolesFor('library'), writeRoles: ['admin','teacher'],
   },
   bookIssues: {
     collection: 'bookIssues', title: 'Library — Issues & Returns', singular: 'Book Issue',
@@ -114,7 +115,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('book','Book title',{required:true}), f('student','Student name'), date('issueDate','Issue date'),
       date('dueDate','Due date'), f('returnDate','Return date (— if not returned)'),
       sel('status','Status',['Issued','Returned','Overdue','Lost']), num('fine','Fine (₹)')],
-    searchKeys: ['book','student','status'], roles: STAFF.concat(['student']), writeRoles: ['admin','teacher'],
+    searchKeys: ['book','student','status'], roles: rolesFor('bookIssues'), writeRoles: ['admin','teacher'],
   },
   transport: {
     collection: 'transport', title: 'Transport', singular: 'Route',
@@ -123,7 +124,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('route','Route name',{required:true}), f('vehicle','Vehicle number'), f('driver','Driver name'),
       f('phone','Driver phone',{type:'tel'}), num('stops','Stops'), num('students','Students'), num('capacity','Capacity'),
       sel('status','Status',['Active','Maintenance','Inactive'])],
-    searchKeys: ['route','driver','vehicle'], roles: ALL, writeRoles: ADMIN,
+    searchKeys: ['route','driver','vehicle'], roles: rolesFor('transport'), writeRoles: ADMIN,
   },
   hostel: {
     collection: 'hostel', title: 'Hostel', singular: 'Hostel Allocation',
@@ -131,7 +132,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('student','Student'), f('block','Block'), f('room','Room'), f('bed','Bed'), f('warden','Warden'), f('messPlan','Mess'), { key:'feeStatus', label:'Fees', badge:true }],
     fields: [f('student','Student name',{required:true}), f('block','Block'), f('room','Room'), f('bed','Bed'),
       f('warden','Warden'), sel('messPlan','Mess plan',['Veg','Non-Veg','Jain']), sel('feeStatus','Fee status',['Paid','Pending'])],
-    searchKeys: ['student','block','room'], roles: STAFF.concat(['parent']), writeRoles: ADMIN,
+    searchKeys: ['student','block','room'], roles: rolesFor('hostel'), writeRoles: ADMIN,
   },
   notices: {
     collection: 'notices', title: 'Notice Board', singular: 'Notice',
@@ -139,7 +140,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('title','Title'), f('audience','Audience'), f('date','Date'), { key:'priority', label:'Priority', badge:true }, f('body','Message')],
     fields: [f('title','Title',{required:true}), sel('audience','Audience',['All','Students','Parents','Teachers','Staff']),
       date('date','Date'), sel('priority','Priority',['High','Medium','Low']), f('body','Message',{type:'textarea'})],
-    searchKeys: ['title','audience'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['title','audience'], roles: rolesFor('notices'), writeRoles: ['admin','teacher'],
   },
   events: {
     collection: 'events', title: 'Events & Calendar', singular: 'Event',
@@ -147,7 +148,7 @@ export const modules: Record<string, ModuleDef> = {
     columns: [f('title','Event'), f('date','Date'), f('venue','Venue'), { key:'type', label:'Type', badge:true }, f('organizer','Organizer')],
     fields: [f('title','Event title',{required:true}), date('date','Date'), f('venue','Venue'),
       sel('type','Type',['Academic','Sports','Cultural','Meeting','National','Competition','Holiday']), f('organizer','Organizer')],
-    searchKeys: ['title','type','venue'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['title','type','venue'], roles: rolesFor('events'), writeRoles: ['admin','teacher'],
   },
   assignments: {
     collection: 'assignments', title: 'Assignments & Homework', singular: 'Assignment',
@@ -156,7 +157,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('title','Title',{required:true}), f('subject','Subject'), f('className','Class'), f('teacher','Teacher'),
       date('assignedDate','Assigned date'), date('dueDate','Due date'), num('submissions','Submissions'),
       num('totalStudents','Total students'), sel('status','Status',['Open','Closed','Graded'])],
-    searchKeys: ['title','subject','className'], roles: ALL, writeRoles: ['admin','teacher'],
+    searchKeys: ['title','subject','className'], roles: rolesFor('assignments'), writeRoles: ['admin','teacher'],
   },
   leaves: {
     collection: 'leaves', title: 'Leave Management', singular: 'Leave Request',
@@ -166,7 +167,7 @@ export const modules: Record<string, ModuleDef> = {
       sel('type','Leave type',['Casual Leave','Sick Leave','Earned Leave','Student Leave','Maternity Leave']),
       date('from','From'), date('to','To'), num('days','Days'), f('reason','Reason'),
       sel('status','Status',['Pending','Approved','Rejected'])],
-    searchKeys: ['applicant','type','status'], roles: STAFF.concat(['student']), writeRoles: ALL,
+    searchKeys: ['applicant','type','status'], roles: rolesFor('leaves'), writeRoles: ALL,
   },
   payroll: {
     collection: 'payroll', title: 'Payroll', singular: 'Salary Record',
@@ -175,7 +176,7 @@ export const modules: Record<string, ModuleDef> = {
     fields: [f('employee','Employee name',{required:true}), f('role','Role'), f('month','Month (e.g. December 2026)'),
       num('basic','Basic (₹)'), num('allowances','Allowances (₹)'), num('deductions','Deductions (₹)'),
       num('net','Net pay (₹)'), sel('status','Status',['Paid','Pending','Processing'])],
-    searchKeys: ['employee','month'], roles: ['admin','accountant'], writeRoles: ['admin','accountant'],
+    searchKeys: ['employee','month'], roles: rolesFor('payroll'), writeRoles: ['admin','accountant'],
   },
   inventory: {
     collection: 'inventory', title: 'Inventory & Assets', singular: 'Asset',
@@ -185,7 +186,7 @@ export const modules: Record<string, ModuleDef> = {
       sel('category','Category',['Electronics','Laboratory','Sports','Furniture','Transport','Co-curricular','Security','Facilities','Safety']),
       num('quantity','Quantity'), num('working','Working'), sel('condition','Condition',['Good','Fair','Poor','Damaged']),
       f('location','Location'), date('lastChecked','Last checked')],
-    searchKeys: ['item','category','location'], roles: STAFF, writeRoles: ADMIN,
+    searchKeys: ['item','category','location'], roles: rolesFor('inventory'), writeRoles: ADMIN,
   },
 }
 

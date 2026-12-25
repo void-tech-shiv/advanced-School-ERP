@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Download, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { idPrefixes } from '../lib/modules'
 import { useStore } from '../lib/store'
+import { scopeRows } from '../lib/permissions'
 import type { ModuleDef, Row } from '../lib/types'
 import { Badge, Modal, Money, btnGhost, btnPrimary, inputCls, labelCls } from './ui'
 
@@ -16,7 +17,7 @@ interface Props {
 
 export default function CrudPage({ moduleKey, def, rowAction, headerExtra }: Props) {
   const { db, user, addRow, updateRow, deleteRow, showToast } = useStore()
-  const rows = db[def.collection]
+  const rows = scopeRows(user, def.collection, db[def.collection], db as unknown as Record<string, Row[]>)
   const canWrite = !!user && def.writeRoles.includes(user.role)
 
   const [query, setQuery] = useState('')

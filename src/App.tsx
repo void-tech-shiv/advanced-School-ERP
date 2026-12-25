@@ -9,6 +9,7 @@ import CrudPage from './components/CrudPage'
 import { modules } from './lib/modules'
 import { StoreProvider, useStore } from './lib/store'
 import type { Role } from './lib/types'
+import { canAccess } from './lib/permissions'
 import Dashboard from './pages/Dashboard'
 import FeesPage from './pages/Fees'
 import Login from './pages/Login'
@@ -51,16 +52,9 @@ const NAV: NavItem[] = [
   { key: 'settings', label: 'Settings', icon: SettingsIcon, section: 'System' },
 ]
 
-const SPECIAL_ROLES: Record<string, Role[]> = {
-  dashboard: ['admin', 'teacher', 'student', 'parent', 'accountant'],
-  reportCards: ['admin', 'teacher', 'student', 'parent'],
-  settings: ['admin', 'teacher', 'student', 'parent', 'accountant'],
-}
 
 function canView(key: string, role: Role): boolean {
-  if (key in SPECIAL_ROLES) return SPECIAL_ROLES[key].includes(role)
-  if (!ENABLED_MODULES.includes(key)) return false
-  return modules[key]?.roles.includes(role) ?? false
+  return canAccess(key, role)
 }
 
 function Shell() {
@@ -73,14 +67,24 @@ function Shell() {
 
   if (!user) return <Login />
 
-  const go = (p: string) => { setPage(p); setMobileOpen(false) }
+  const go = (p: string) => { if (canView(p, user.role)) setPage(p); setMobileOpen(false) }
 
   let content: ReactNode
-  if (page === 'dashboard') content = <Dashboard go={go} />
+  if (!canView(page, user.role)) {
+    content = (
+      <div className="mx-auto mt-16 max-w-md rounded-3xl border border-rose-200 bg-white p-8 text-center shadow-sm">
+        <p className="text-4xl">🔒</p>
+        <h2 className="mt-3 text-xl font-extrabold text-slate-900">Access Denied</h2>
+        <p className="mt-2 text-sm text-slate-500">Your role (<span className="font-semibold capitalize">{user.role}</span>) does not have permission to open this module.</p>
+        <button onClick={() => go('dashboard')} className="mt-5 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-500">Back to Dashboard</button>
+      </div>
+    )
+  }
+  else if (page === 'dashboard') content = <Dashboard go={go} />
   else if (page === 'fees') content = <FeesPage />
   else if (page === 'reportCards') content = <ReportCards />
   else if (page === 'settings') content = <SettingsPage />
-  else if (modules[page] && canView(page, user.role)) content = <CrudPage moduleKey={page} def={modules[page]} />
+  else if (modules[page]) content = <CrudPage moduleKey={page} def={modules[page]} />
   else content = <Dashboard go={go} />
 
   const sidebar = (

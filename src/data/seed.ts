@@ -33,7 +33,7 @@ function buildSeed(): DB {
   classNames.forEach((g, gi) => sections.forEach((s, si) => {
     classes.push({
       id: `CLS-${pad(gi * 3 + si + 1)}`, name: `${g} – ${s}`, grade: g, section: s,
-      classTeacher: `${pick(firstNames, gi * 3 + si + 5)} ${pick(lastNames, gi + si)}`,
+      classTeacher: gi === 7 && si === 0 ? 'Rahul Verma' : `${pick(firstNames, gi * 3 + si + 5)} ${pick(lastNames, gi + si)}`,
       room: `Block ${String.fromCharCode(65 + (gi % 3))} · Room ${101 + gi * 3 + si}`,
       capacity: 40, strength: 28 + ((gi * 7 + si * 5) % 12),
     })
@@ -43,10 +43,10 @@ function buildSeed(): DB {
     const ln = pick(lastNames, i * 3 + 1)
     const cls = pick(classes, i * 7)
     return {
-      id: `STU-${pad(i + 1)}`, name: `${fn} ${ln}`, className: cls.name, rollNo: (i % 35) + 1,
+      id: `STU-${pad(i + 1)}`, name: i === 0 ? 'Aarav Patel' : `${fn} ${ln}`, className: cls.name, rollNo: (i % 35) + 1,
       gender: i % 2 ? 'Female' : 'Male',
       dob: `${2012 + (i % 8)}-${String((i % 12) + 1).padStart(2, '0')}-${String((i % 27) + 1).padStart(2, '0')}`,
-      guardian: `${pick(firstNames, i + 20)} ${ln}`, phone: `+91 98${String(10000000 + i * 137913).slice(0, 8)}`,
+      guardian: i === 0 ? 'Meena Patel' : `${pick(firstNames, i + 20)} ${ln}`, phone: `+91 98${String(10000000 + i * 137913).slice(0, 8)}`,
       email: `${fn.toLowerCase()}.${ln.toLowerCase()}@student.educore.school`,
       address: `${12 + i}, Green Valley, New Delhi`,
       bloodGroup: pick(['A+','B+','O+','AB+','A-','O-'], i),

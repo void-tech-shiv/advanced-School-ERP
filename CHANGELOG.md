@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0 — Role-based access (strict)
+- Central permission matrix (`src/lib/permissions.ts`, Fedena/OpenEduCat-style):
+  admin=all 23 modules; teacher=16 (academics, own classes);
+  student=12 (own records); parent=10 (child's records); accountant=6 (finance only).
+- Sidebar, page guard (Access Denied) and dashboard widgets all enforce the matrix.
+- Data scoping: student/parent see only own/child rows; teacher only own classes.
+- Neon Postgres API layer (`api/`, `db/schema.sql`) with localStorage fallback.
+- Automated audit: `node scripts/audit-roles.mjs`.
+
+
 All notable changes to EduCore Advanced School ERP, built and pushed version by version.
 
 ## [1.0.0] — Complete ERP

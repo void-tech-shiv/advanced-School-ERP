@@ -6,15 +6,17 @@ import { modules } from '../lib/modules'
 import { paymentGateway, type PaymentResult } from '../lib/payment'
 import { fmtMoney, useStore } from '../lib/store'
 import type { Row } from '../lib/types'
+import { scopeRows } from '../lib/permissions'
 
 const METHODS = ['UPI', 'Card', 'Net Banking', 'Cash', 'Cheque']
 
 export default function FeesPage() {
-  const { db, settings, updateRow, addRow, showToast } = useStore()
+  const { db, user, settings, updateRow, addRow, showToast } = useStore()
+  const invoices = scopeRows(user, 'feeInvoices', db.feeInvoices, db as unknown as Record<string, Row[]>)
   const [collecting, setCollecting] = useState<Row | null>(null)
 
-  const total = db.feeInvoices.reduce((a, f) => a + Number(f.total), 0)
-  const collected = db.feeInvoices.reduce((a, f) => a + Number(f.paid), 0)
+  const total = invoices.reduce((a, f) => a + Number(f.total), 0)
+  const collected = invoices.reduce((a, f) => a + Number(f.paid), 0)
   const due = total - collected
 
   return (

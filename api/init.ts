@@ -1,4 +1,4 @@
-import { getSql, SCHEMA } from './_db'
+import { getSql, SCHEMA } from './_db.js'
 
 // POST /api/init — creates schema (idempotent). Run once after connecting Neon.
 export default async function handler(req: any, res: any) {

@@ -1,9 +1,18 @@
 import { BookOpen, CalendarDays, GraduationCap, IndianRupee, Megaphone, UserCheck, Users, Wallet } from 'lucide-react'
 import { Badge, BarChart, Donut, StatCard } from '../components/ui'
 import { fmtMoney, useStore } from '../lib/store'
+import { canAccess } from '../lib/permissions'
 
 export default function Dashboard({ go }: { go: (page: string) => void }) {
   const { db, user, settings } = useStore()
+  const role = user?.role ?? 'student'
+  const showPeople = canAccess('students', role)
+  const showTeachers = canAccess('teachers', role)
+  const showAttendance = canAccess('attendance', role)
+  const showFinance = role === 'admin' || role === 'accountant'
+  const showEvents = canAccess('events', role)
+  const showNotices = canAccess('notices', role)
+  const showPayments = canAccess('payments', role)
   const activeStudents = db.students.filter(s => s.status === 'Active').length
   const collected = db.feeInvoices.reduce((a, f) => a + Number(f.paid), 0)
   const due = db.feeInvoices.reduce((a, f) => a + Number(f.due), 0)
@@ -35,31 +44,31 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active Students" value={String(activeStudents)} sub={`${db.classes.length} classes · ${db.students.length} total records`}
-          icon={<GraduationCap size={22} />} gradient="from-indigo-500 to-violet-500" />
-        <StatCard label="Teachers & Staff" value={String(db.teachers.length)} sub={`${db.subjects.length} subjects offered`}
-          icon={<Users size={22} />} gradient="from-cyan-500 to-sky-500" />
-        <StatCard label="Attendance Today" value={`${presentPct}%`} sub={todays.length ? `${todays.length} marked today` : 'Latest available day'}
-          icon={<UserCheck size={22} />} gradient="from-emerald-500 to-teal-500" />
-        <StatCard label="Fees Collected" value={fmtMoney(collected, settings.currency)} sub={`${fmtMoney(due, settings.currency)} outstanding`}
-          icon={<Wallet size={22} />} gradient="from-amber-500 to-orange-500" />
+        {showPeople && <StatCard label="Active Students" value={String(activeStudents)} sub={`${db.classes.length} classes · ${db.students.length} total records`}
+          icon={<GraduationCap size={22} />} gradient="from-indigo-500 to-violet-500" />}
+        {showTeachers && <StatCard label="Teachers & Staff" value={String(db.teachers.length)} sub={`${db.subjects.length} subjects offered`}
+          icon={<Users size={22} />} gradient="from-cyan-500 to-sky-500" />}
+        {showAttendance && <StatCard label="Attendance Today" value={`${presentPct}%`} sub={todays.length ? `${todays.length} marked today` : 'Latest available day'}
+          icon={<UserCheck size={22} />} gradient="from-emerald-500 to-teal-500" />}
+        {showFinance && <StatCard label="Fees Collected" value={fmtMoney(collected, settings.currency)} sub={`${fmtMoney(due, settings.currency)} outstanding`}
+          icon={<Wallet size={22} />} gradient="from-amber-500 to-orange-500" />}
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm xl:col-span-1">
+        {showAttendance && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm xl:col-span-1">
           <h3 className="font-bold text-slate-900">Weekly Attendance %</h3>
           <p className="mb-4 text-xs text-slate-400">Present + late, by weekday</p>
           <BarChart data={byDay} />
-        </section>
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
+        </section>}
+        {showFinance && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="font-bold text-slate-900">Fee Collection</h3>
           <p className="mb-4 text-xs text-slate-400">Term 2 · 2026–27</p>
           <Donut segments={feeSegments} />
           <button onClick={() => go('fees')} className="mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
             Manage fees →
           </button>
-        </section>
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
+        </section>}
+        {showEvents && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-bold text-slate-900"><CalendarDays size={18} className="text-indigo-500" /> Upcoming Events</h3>
           <ul className="mt-4 space-y-3">
             {db.events.slice(0, 4).map(e => (
@@ -72,11 +81,11 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
       </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
+        {showNotices && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-bold text-slate-900"><Megaphone size={18} className="text-indigo-500" /> Latest Notices</h3>
           <ul className="mt-4 space-y-4">
             {db.notices.slice(0, 3).map(n => (
@@ -90,8 +99,8 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
               </li>
             ))}
           </ul>
-        </section>
-        <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
+        </section>}
+        {showPayments && <section className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm">
           <h3 className="flex items-center gap-2 font-bold text-slate-900"><IndianRupee size={18} className="text-indigo-500" /> Recent Payments</h3>
           <ul className="mt-4 space-y-3">
             {db.payments.slice(0, 5).map(p => (
@@ -107,7 +116,7 @@ export default function Dashboard({ go }: { go: (page: string) => void }) {
           <p className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-700">
             <BookOpen size={14} /> Online payments run on a mock gateway for now — no real gateway is integrated yet.
           </p>
-        </section>
+        </section>}
       </div>
     </div>
   )
