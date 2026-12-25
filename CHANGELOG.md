@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to EduCore Advanced School ERP, built and pushed version by version.
+
+## [1.0.0] — Complete ERP
+- Remaining modules: Hostel, Notice Board, Events & Calendar, Leave Management,
+  Payroll, Inventory & Assets, Settings.
+- Polish: role-based navigation for all 5 roles, CSV export everywhere,
+  printable report cards, toasts, mobile sidebar, print styles.
+- README with setup, demo credentials, architecture and production roadmap.
+
+## [0.3.0] — Finance & facilities
+- Fees & invoices with billed/collected/outstanding summary.
+- Collect-payment checkout on a **mock payment gateway** (no real gateway
+  integrated yet — see `src/lib/payment.ts` TODO), receipts, payment history.
+- Library books + issue/return register with fines; Transport routes.
+
+## [0.2.0] — Academics
+- Attendance tracking, weekly Timetable, Exams, Results and printable
+  Report Cards, Assignments/Homework with submission tracking.
+
+## [0.1.0] — Core
+- Project scaffold (React 19 + TypeScript + Vite + Tailwind CSS 4).
+- Role-based auth (admin/teacher/student/parent/accountant) with demo logins.
+- Dashboard with KPI cards and SVG charts.
+- Students, Teachers & Staff, Classes & Sections, Subjects (full CRUD + search).
+- Seed/demo data + localStorage persistence.
